@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chụp ảnh hôm nay - MoodLens</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <!-- Sidebar Navigation -->
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <i class="fas fa-brain"></i>
+                <span>MoodLens</span>
+            </div>
+            <button class="sidebar-toggle" id="sidebarToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        <ul class="nav-menu">
+            <li class="nav-item">
+                <a href="../index.html" class="nav-link">
+                    <i class="fas fa-home"></i>
+                    <span>Dashboard</span>
+                </a>
+            </li>
+            <li class="nav-item active">
+                <a href="capture.html" class="nav-link">
+                    <i class="fas fa-camera"></i>
+                    <span>Chụp ảnh hôm nay</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="diary.html" class="nav-link">
+                    <i class="fas fa-book"></i>
+                    <span>Nhật ký</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="history.html" class="nav-link">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Lịch sử cảm xúc</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="summary.html" class="nav-link">
+                    <i class="fas fa-calendar-week"></i>
+                    <span>Tổng kết tuần</span>
+                </a>
+            </li>
+        </ul>
+        <div class="sidebar-footer">
+            <div class="user-info">
+                <div class="avatar"><i class="fas fa-user"></i></div>
+                <span class="username">Nguoi dung</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <header class="topbar">
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="topbar-title">
+                <h1>Chup anh hom nay</h1>
+                <p class="date-display" id="currentDate"></p>
+            </div>
+        </header>
+
+        <div class="page-content capture-page">
+            <!-- Camera / Upload Section -->
+            <section class="card capture-card">
+                <div class="card-header">
+                    <h2><i class="fas fa-camera-retro"></i> Chup anh cua ban</h2>
+                </div>
+                <div class="card-body">
+                    <div class="capture-area" id="captureArea">
+                        <!-- Camera Preview -->
+                        <div class="camera-container" id="cameraContainer" style="display:none;">
+                            <video id="cameraPreview" autoplay playsinline></video>
+                            <div class="camera-overlay">
+                                <div class="face-guide"></div>
+                            </div>
+                            <div class="camera-controls">
+                                <button class="btn btn-capture" id="captureBtn">
+                                    <i class="fas fa-circle"></i>
+                                </button>
+                                <button class="btn btn-outline" id="switchCameraBtn">
+                                    <i class="fas fa-rotate"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Upload Area -->
+                        <div class="upload-area" id="uploadArea">
+                            <div class="upload-icon">
+                                <i class="fas fa-cloud-arrow-up"></i>
+                            </div>
+                            <h3>Tai anh len hoac chup anh</h3>
+                            <p>Keo tha anh vao day hoac nhan de chon file</p>
+                            <input type="file" id="fileInput" accept="image/*" hidden>
+                            <div class="upload-buttons">
+                                <button class="btn btn-primary" id="openCameraBtn">
+                                    <i class="fas fa-camera"></i> Mo Camera
+                                </button>
+                                <button class="btn btn-outline" id="chooseFileBtn">
+                                    <i class="fas fa-folder-open"></i> Chon tu thu vien
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Preview Area -->
+                        <div class="preview-area" id="previewArea" style="display:none;">
+                            <img id="previewImage" alt="Preview">
+                            <canvas id="captureCanvas" style="display:none;"></canvas>
+                            <div class="preview-actions">
+                                <button class="btn btn-outline" id="retakeBtn">
+                                    <i class="fas fa-arrow-rotate-left"></i> Chup lai
+                                </button>
+                                <button class="btn btn-primary" id="analyzeBtn">
+                                    <i class="fas fa-wand-magic-sparkles"></i> Phan tich cam xuc
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Analysis Result -->
+            <section class="card result-card" id="resultCard" style="display:none;">
+                <div class="card-header">
+                    <h2><i class="fas fa-magnifying-glass-chart"></i> Ket qua phan tich</h2>
+                </div>
+                <div class="card-body">
+                    <!-- Loading State -->
+                    <div class="analysis-loading" id="analysisLoading">
+                        <div class="loading-spinner">
+                            <div class="spinner"></div>
+                        </div>
+                        <p>AI dang phan tich khuon mat cua ban...</p>
+                        <div class="loading-steps">
+                            <div class="step active" id="step1">
+                                <i class="fas fa-check-circle"></i> Nhan dien khuon mat
+                            </div>
+                            <div class="step" id="step2">
+                                <i class="fas fa-circle"></i> Phan tich bieu cam
+                            </div>
+                            <div class="step" id="step3">
+                                <i class="fas fa-circle"></i> Danh gia cam xuc
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Result Display -->
+                    <div class="analysis-result" id="analysisResult" style="display:none;">
+                        <div class="emotion-display">
+                            <div class="emotion-icon" id="resultEmotionIcon">
+                                <i class="fas fa-face-smile"></i>
+                            </div>
+                            <h3 class="emotion-label" id="resultEmotionLabel">Vui ve</h3>
+                            <div class="confidence-bar">
+                                <div class="confidence-fill" id="confidenceFill"></div>
+                                <span class="confidence-text" id="confidenceText">85%</span>
+                            </div>
+                        </div>
+
+                        <div class="emotion-breakdown">
+                            <h4>Chi tiet phan tich</h4>
+                            <div class="breakdown-item">
+                                <span class="breakdown-label"><i class="fas fa-face-laugh-beam"></i> Vui ve</span>
+                                <div class="breakdown-bar">
+                                    <div class="breakdown-fill happy" id="happyBar"></div>
+                                </div>
+                                <span class="breakdown-value" id="happyValue">0%</span>
+                            </div>
+                            <div class="breakdown-item">
+                                <span class="breakdown-label"><i class="fas fa-face-meh"></i> Binh thuong</span>
+                                <div class="breakdown-bar">
+                                    <div class="breakdown-fill neutral" id="neutralBar"></div>
+                                </div>
+                                <span class="breakdown-value" id="neutralValue">0%</span>
+                            </div>
+                            <div class="breakdown-item">
+                                <span class="breakdown-label"><i class="fas fa-face-frown"></i> Buon</span>
+                                <div class="breakdown-bar">
+                                    <div class="breakdown-fill sad" id="sadBar"></div>
+                                </div>
+                                <span class="breakdown-value" id="sadValue">0%</span>
+                            </div>
+                            <div class="breakdown-item">
+                                <span class="breakdown-label"><i class="fas fa-face-angry"></i> Stress</span>
+                                <div class="breakdown-bar">
+                                    <div class="breakdown-fill stress" id="stressBar"></div>
+                                </div>
+                                <span class="breakdown-value" id="stressValue">0%</span>
+                            </div>
+                        </div>
+
+                        <div class="result-actions">
+                            <button class="btn btn-primary" id="saveResultBtn">
+                                <i class="fas fa-floppy-disk"></i> Luu ket qua
+                            </button>
+                            <a href="diary.html" class="btn btn-outline">
+                                <i class="fas fa-pen"></i> Viet nhat ky
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Today's History -->
+            <section class="card today-history-card" id="todayHistoryCard" style="display:none;">
+                <div class="card-header">
+                    <h2><i class="fas fa-clock-rotate-left"></i> Check-in hom nay</h2>
+                </div>
+                <div class="card-body">
+                    <div class="today-checkins" id="todayCheckins"></div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="../js/db.js"></script>
+    <script src="../js/app.js"></script>
+    <script src="../js/capture.js"></script>
+</body>
+</html>

@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nhat ky - MoodLens</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <!-- Sidebar Navigation -->
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <i class="fas fa-brain"></i>
+                <span>MoodLens</span>
+            </div>
+            <button class="sidebar-toggle" id="sidebarToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        <ul class="nav-menu">
+            <li class="nav-item">
+                <a href="../index.html" class="nav-link">
+                    <i class="fas fa-home"></i>
+                    <span>Dashboard</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="capture.html" class="nav-link">
+                    <i class="fas fa-camera"></i>
+                    <span>Chup anh hom nay</span>
+                </a>
+            </li>
+            <li class="nav-item active">
+                <a href="diary.html" class="nav-link">
+                    <i class="fas fa-book"></i>
+                    <span>Nhat ky</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="history.html" class="nav-link">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Lich su cam xuc</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="summary.html" class="nav-link">
+                    <i class="fas fa-calendar-week"></i>
+                    <span>Tong ket tuan</span>
+                </a>
+            </li>
+        </ul>
+        <div class="sidebar-footer">
+            <div class="user-info">
+                <div class="avatar"><i class="fas fa-user"></i></div>
+                <span class="username">Nguoi dung</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <header class="topbar">
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="topbar-title">
+                <h1>Nhat ky cam xuc</h1>
+                <p class="date-display" id="currentDate"></p>
+            </div>
+        </header>
+
+        <div class="page-content diary-page">
+            <!-- Write Diary Section -->
+            <section class="card write-diary-card">
+                <div class="card-header">
+                    <h2><i class="fas fa-pen-fancy"></i> Viet nhat ky hom nay</h2>
+                </div>
+                <div class="card-body">
+                    <div class="diary-form">
+                        <!-- Mood Quick Select -->
+                        <div class="mood-selector">
+                            <label>Ban cam thay the nao?</label>
+                            <div class="mood-options">
+                                <button class="mood-option" data-mood="happy">
+                                    <i class="fas fa-face-laugh-beam"></i>
+                                    <span>Rat vui</span>
+                                </button>
+                                <button class="mood-option" data-mood="good">
+                                    <i class="fas fa-face-smile"></i>
+                                    <span>Vui</span>
+                                </button>
+                                <button class="mood-option" data-mood="neutral">
+                                    <i class="fas fa-face-meh"></i>
+                                    <span>Binh thuong</span>
+                                </button>
+                                <button class="mood-option" data-mood="sad">
+                                    <i class="fas fa-face-frown"></i>
+                                    <span>Buon</span>
+                                </button>
+                                <button class="mood-option" data-mood="stressed">
+                                    <i class="fas fa-face-tired"></i>
+                                    <span>Stress</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Diary Text -->
+                        <div class="diary-input-group">
+                            <label for="diaryTitle">Tieu de</label>
+                            <input type="text" id="diaryTitle" class="form-input" placeholder="Hom nay la mot ngay...">
+                        </div>
+
+                        <div class="diary-input-group">
+                            <label for="diaryContent">Noi dung nhat ky</label>
+                            <textarea id="diaryContent" class="form-textarea" rows="8" placeholder="Hay viet ve nhung gi da xay ra hom nay, cam xuc cua ban, nhung suy nghi..."></textarea>
+                            <div class="textarea-footer">
+                                <span class="char-count"><span id="charCount">0</span> ky tu</span>
+                                <span class="ai-hint"><i class="fas fa-robot"></i> AI se phan tich cam xuc tu noi dung nay</span>
+                            </div>
+                        </div>
+
+                        <!-- Tags -->
+                        <div class="diary-input-group">
+                            <label>Tags (tuy chon)</label>
+                            <div class="tag-selector">
+                                <button class="tag-option" data-tag="cong-viec">Cong viec</button>
+                                <button class="tag-option" data-tag="gia-dinh">Gia dinh</button>
+                                <button class="tag-option" data-tag="ban-be">Ban be</button>
+                                <button class="tag-option" data-tag="suc-khoe">Suc khoe</button>
+                                <button class="tag-option" data-tag="hoc-tap">Hoc tap</button>
+                                <button class="tag-option" data-tag="tinh-cam">Tinh cam</button>
+                                <button class="tag-option" data-tag="tai-chinh">Tai chinh</button>
+                                <button class="tag-option" data-tag="so-thich">So thich</button>
+                            </div>
+                        </div>
+
+                        <!-- Submit -->
+                        <div class="diary-actions">
+                            <button class="btn btn-primary btn-lg" id="saveDiaryBtn">
+                                <i class="fas fa-floppy-disk"></i> Luu nhat ky & Phan tich AI
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- AI Analysis Result -->
+            <section class="card ai-result-card" id="diaryResultCard" style="display:none;">
+                <div class="card-header">
+                    <h2><i class="fas fa-robot"></i> Phan tich AI</h2>
+                </div>
+                <div class="card-body">
+                    <div class="ai-analysis-loading" id="diaryAnalysisLoading">
+                        <div class="loading-spinner"><div class="spinner"></div></div>
+                        <p>AI dang doc va phan tich nhat ky cua ban...</p>
+                    </div>
+                    <div class="ai-analysis-result" id="diaryAnalysisResult" style="display:none;">
+                        <div class="ai-emotion-result">
+                            <div class="emotion-badge" id="diaryEmotionBadge">
+                                <i class="fas fa-face-smile"></i>
+                                <span id="diaryEmotionLabel">Vui ve</span>
+                            </div>
+                            <div class="stress-meter">
+                                <label>Muc do stress</label>
+                                <div class="meter-bar">
+                                    <div class="meter-fill" id="diaryStressMeter"></div>
+                                </div>
+                                <span class="meter-value" id="diaryStressValue">Thap</span>
+                            </div>
+                        </div>
+                        <div class="ai-feedback" id="aiFeedback">
+                            <h4><i class="fas fa-comment-dots"></i> Nhan xet tu AI</h4>
+                            <p id="aiFeedbackText"></p>
+                        </div>
+                        <div class="ai-suggestions" id="aiSuggestions">
+                            <h4><i class="fas fa-lightbulb"></i> Goi y</h4>
+                            <ul id="aiSuggestionsList"></ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Past Diary Entries -->
+            <section class="card past-diary-card">
+                <div class="card-header">
+                    <h2><i class="fas fa-clock-rotate-left"></i> Nhat ky truoc do</h2>
+                    <div class="filter-group">
+                        <select id="diaryFilter" class="form-select">
+                            <option value="all">Tat ca</option>
+                            <option value="happy">Vui ve</option>
+                            <option value="neutral">Binh thuong</option>
+                            <option value="sad">Buon</option>
+                            <option value="stressed">Stress</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="diary-entries-list" id="diaryEntriesList">
+                        <div class="no-data-placeholder">
+                            <i class="fas fa-book-open"></i>
+                            <p>Chua co nhat ky nao. Hay bat dau viet!</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="../js/db.js"></script>
+    <script src="../js/app.js"></script>
+    <script src="../js/diary.js"></script>
+</body>
+</html>

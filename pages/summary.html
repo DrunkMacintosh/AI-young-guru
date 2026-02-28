@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tong ket tuan - MoodLens</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <!-- Sidebar Navigation -->
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <i class="fas fa-brain"></i>
+                <span>MoodLens</span>
+            </div>
+            <button class="sidebar-toggle" id="sidebarToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        <ul class="nav-menu">
+            <li class="nav-item">
+                <a href="../index.html" class="nav-link">
+                    <i class="fas fa-home"></i>
+                    <span>Dashboard</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="capture.html" class="nav-link">
+                    <i class="fas fa-camera"></i>
+                    <span>Chup anh hom nay</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="diary.html" class="nav-link">
+                    <i class="fas fa-book"></i>
+                    <span>Nhat ky</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="history.html" class="nav-link">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Lich su cam xuc</span>
+                </a>
+            </li>
+            <li class="nav-item active">
+                <a href="summary.html" class="nav-link">
+                    <i class="fas fa-calendar-week"></i>
+                    <span>Tong ket tuan</span>
+                </a>
+            </li>
+        </ul>
+        <div class="sidebar-footer">
+            <div class="user-info">
+                <div class="avatar"><i class="fas fa-user"></i></div>
+                <span class="username">Nguoi dung</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <header class="topbar">
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="topbar-title">
+                <h1>Tong ket tuan</h1>
+                <p class="date-display" id="currentDate"></p>
+            </div>
+        </header>
+
+        <div class="page-content summary-page">
+            <!-- Week Selector -->
+            <section class="card week-selector-card">
+                <div class="card-body">
+                    <div class="week-navigator">
+                        <button class="btn btn-icon" id="prevWeekBtn">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        <div class="week-display">
+                            <h3 id="weekLabel">Tuan nay</h3>
+                            <p id="weekRange">24/02 - 02/03/2026</p>
+                        </div>
+                        <button class="btn btn-icon" id="nextWeekBtn">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                    <button class="btn btn-primary btn-lg" id="generateSummaryBtn">
+                        <i class="fas fa-wand-magic-sparkles"></i> Tao bao cao AI
+                    </button>
+                </div>
+            </section>
+
+            <!-- Week Overview Stats -->
+            <section class="card week-stats-card">
+                <div class="card-header">
+                    <h2><i class="fas fa-chart-simple"></i> Tong quan tuan</h2>
+                </div>
+                <div class="card-body">
+                    <div class="week-stats-grid">
+                        <div class="week-stat">
+                            <div class="week-stat-icon">
+                                <i class="fas fa-camera"></i>
+                            </div>
+                            <div class="week-stat-value" id="weekPhotoCount">0</div>
+                            <div class="week-stat-label">Anh da chup</div>
+                        </div>
+                        <div class="week-stat">
+                            <div class="week-stat-icon">
+                                <i class="fas fa-book"></i>
+                            </div>
+                            <div class="week-stat-value" id="weekDiaryCount">0</div>
+                            <div class="week-stat-label">Nhat ky</div>
+                        </div>
+                        <div class="week-stat">
+                            <div class="week-stat-icon mood-icon">
+                                <i class="fas fa-face-smile" id="weekDominantIcon"></i>
+                            </div>
+                            <div class="week-stat-value" id="weekDominantMood">--</div>
+                            <div class="week-stat-label">Cam xuc chu dao</div>
+                        </div>
+                        <div class="week-stat">
+                            <div class="week-stat-icon stress-icon">
+                                <i class="fas fa-gauge-high"></i>
+                            </div>
+                            <div class="week-stat-value" id="weekStressLevel">--</div>
+                            <div class="week-stat-label">Muc stress TB</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Week Emotion Chart -->
+            <section class="card week-chart-card">
+                <div class="card-header">
+                    <h2><i class="fas fa-chart-area"></i> Bieu do cam xuc trong tuan</h2>
+                </div>
+                <div class="card-body">
+                    <div class="chart-container">
+                        <canvas id="weekEmotionChart" width="800" height="350"></canvas>
+                    </div>
+                    <div class="week-days-mood" id="weekDaysMood">
+                        <!-- Dynamically filled -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- AI Summary Report -->
+            <section class="card ai-summary-card" id="aiSummaryCard">
+                <div class="card-header">
+                    <h2><i class="fas fa-robot"></i> Bao cao AI</h2>
+                    <span class="badge badge-ai">Powered by AI</span>
+                </div>
+                <div class="card-body">
+                    <!-- Not Generated Yet -->
+                    <div class="summary-placeholder" id="summaryPlaceholder">
+                        <div class="placeholder-illustration">
+                            <i class="fas fa-wand-magic-sparkles"></i>
+                        </div>
+                        <h3>Chua co bao cao cho tuan nay</h3>
+                        <p>Nhan nut "Tao bao cao AI" de AI phan tich toan bo du lieu nhat ky va hinh anh trong tuan va dua ra bao cao tong hop.</p>
+                    </div>
+
+                    <!-- Loading -->
+                    <div class="summary-loading" id="summaryLoading" style="display:none;">
+                        <div class="loading-spinner"><div class="spinner"></div></div>
+                        <h3>AI dang phan tich du lieu cua ban...</h3>
+                        <p>Dang tong hop thong tin tu nhat ky va bieu do cam xuc</p>
+                        <div class="loading-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="summaryProgress"></div>
+                            </div>
+                            <span id="summaryProgressText">0%</span>
+                        </div>
+                    </div>
+
+                    <!-- Generated Report -->
+                    <div class="summary-report" id="summaryReport" style="display:none;">
+                        <!-- Overall Assessment -->
+                        <div class="report-section">
+                            <h3><i class="fas fa-clipboard-check"></i> Danh gia tong the</h3>
+                            <div class="overall-score">
+                                <div class="score-circle" id="overallScoreCircle">
+                                    <svg viewBox="0 0 120 120">
+                                        <circle class="score-bg" cx="60" cy="60" r="54"></circle>
+                                        <circle class="score-fill" cx="60" cy="60" r="54" id="scoreFillCircle"></circle>
+                                    </svg>
+                                    <div class="score-value" id="overallScore">--</div>
+                                    <div class="score-label">Suc khoe tinh than</div>
+                                </div>
+                                <div class="score-description" id="overallDescription">
+                                    <p></p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Emotion Summary -->
+                        <div class="report-section">
+                            <h3><i class="fas fa-heart-pulse"></i> Tong hop cam xuc</h3>
+                            <div class="emotion-summary-content" id="emotionSummaryContent"></div>
+                        </div>
+
+                        <!-- Stress Analysis -->
+                        <div class="report-section">
+                            <h3><i class="fas fa-head-side-virus"></i> Phan tich stress</h3>
+                            <div class="stress-analysis-content" id="stressAnalysisContent"></div>
+                        </div>
+
+                        <!-- Key Insights -->
+                        <div class="report-section">
+                            <h3><i class="fas fa-lightbulb"></i> Nhung dieu dang chu y</h3>
+                            <div class="insights-list" id="insightsList"></div>
+                        </div>
+
+                        <!-- Recommendations -->
+                        <div class="report-section">
+                            <h3><i class="fas fa-hand-holding-heart"></i> Khuyen nghi</h3>
+                            <div class="recommendations-list" id="recommendationsList"></div>
+                        </div>
+
+                        <!-- Comparison with Last Week -->
+                        <div class="report-section">
+                            <h3><i class="fas fa-arrow-right-arrow-left"></i> So sanh voi tuan truoc</h3>
+                            <div class="comparison-content" id="comparisonContent">
+                                <div class="comparison-item">
+                                    <span class="comp-label">Muc stress</span>
+                                    <span class="comp-change" id="stressChange">
+                                        <i class="fas fa-minus"></i> Khong du du lieu
+                                    </span>
+                                </div>
+                                <div class="comparison-item">
+                                    <span class="comp-label">Cam xuc tich cuc</span>
+                                    <span class="comp-change" id="positiveChange">
+                                        <i class="fas fa-minus"></i> Khong du du lieu
+                                    </span>
+                                </div>
+                                <div class="comparison-item">
+                                    <span class="comp-label">So lan check-in</span>
+                                    <span class="comp-change" id="checkinChange">
+                                        <i class="fas fa-minus"></i> Khong du du lieu
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Past Week Summaries -->
+            <section class="card past-summaries-card">
+                <div class="card-header">
+                    <h2><i class="fas fa-folder-open"></i> Bao cao cac tuan truoc</h2>
+                </div>
+                <div class="card-body">
+                    <div class="past-summaries-list" id="pastSummariesList">
+                        <div class="no-data-placeholder">
+                            <i class="fas fa-archive"></i>
+                            <p>Chua co bao cao nao truoc do</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="../js/db.js"></script>
+    <script src="../js/chart.js"></script>
+    <script src="../js/app.js"></script>
+    <script src="../js/summary.js"></script>
+</body>
+</html>

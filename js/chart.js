@@ -199,7 +199,7 @@ const MoodChart = {
             ctx.fillStyle = this.colors.text;
             ctx.font = '13px Segoe UI, sans-serif';
             ctx.textAlign = 'center';
-            ctx.fillText('Chua co du lieu', centerX, centerY + 4);
+            ctx.fillText('Chưa có dữ liệu', centerX, centerY + 4);
             return;
         }
 
@@ -338,9 +338,9 @@ const MoodChart = {
      * Map score to emotion label
      */
     scoreToEmotionLabel(score) {
-        if (score >= 70) return 'Vui ve';
-        if (score >= 45) return 'Binh thuong';
-        if (score >= 20) return 'Buon';
+        if (score >= 70) return 'Vui vẻ';
+        if (score >= 45) return 'Bình thường';
+        if (score >= 20) return 'Buồn';
         return 'Stress';
     },
 

@@ -1,11 +1,13 @@
 /**
  * MoodLens - Capture Page Module
- * Handles photo capture, upload, and emotion analysis
+ * Handles photo capture, upload, emotion analysis, and inline diary
  */
 
 const Capture = {
     stream: null,
     capturedImageData: null,
+    selectedMood: null,
+    selectedTags: [],
 
     async init() {
         this.bindEvents();
@@ -51,6 +53,46 @@ const Capture = {
             });
             uploadArea.addEventListener('click', () => fileInput && fileInput.click());
         }
+
+        // Diary section on capture page
+        this.bindDiaryEvents();
+    },
+
+    bindDiaryEvents() {
+        // Mood selector
+        document.querySelectorAll('.diary-column .mood-option').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.diary-column .mood-option').forEach(b => b.classList.remove('selected'));
+                btn.classList.add('selected');
+                this.selectedMood = btn.dataset.mood;
+            });
+        });
+
+        // Tag selector
+        document.querySelectorAll('.diary-column .tag-option').forEach(btn => {
+            btn.addEventListener('click', () => {
+                btn.classList.toggle('selected');
+                const tag = btn.dataset.tag;
+                if (this.selectedTags.includes(tag)) {
+                    this.selectedTags = this.selectedTags.filter(t => t !== tag);
+                } else {
+                    this.selectedTags.push(tag);
+                }
+            });
+        });
+
+        // Character count
+        const textarea = document.getElementById('captureDiaryContent');
+        const charCount = document.getElementById('captureCharCount');
+        if (textarea && charCount) {
+            textarea.addEventListener('input', () => {
+                charCount.textContent = textarea.value.length;
+            });
+        }
+
+        // Save diary button
+        const saveBtn = document.getElementById('captureSaveDiaryBtn');
+        if (saveBtn) saveBtn.addEventListener('click', () => this.saveDiary());
     },
 
     async openCamera() {
@@ -66,7 +108,7 @@ const Capture = {
             if (cameraContainer) cameraContainer.style.display = 'block';
             if (uploadArea) uploadArea.style.display = 'none';
         } catch (err) {
-            App.showToast('Khong the truy cap camera. Hay chon anh tu thu vien.', 'error');
+            App.showToast('Không thể truy cập camera. Hãy chọn ảnh từ thư viện.', 'error');
         }
     },
 
@@ -150,7 +192,7 @@ const Capture = {
             });
             if (video) video.srcObject = this.stream;
         } catch (err) {
-            App.showToast('Khong the chuyen camera', 'error');
+            App.showToast('Không thể chuyển camera', 'error');
         }
     },
 
@@ -215,7 +257,7 @@ const Capture = {
 
     async saveResult() {
         if (!this.analysisResult) {
-            App.showToast('Chua co ket qua de luu', 'error');
+            App.showToast('Chưa có kết quả để lưu', 'error');
             return;
         }
 
@@ -227,11 +269,94 @@ const Capture = {
                 stressScore: this.analysisResult.stressScore,
                 imageData: this.capturedImageData,
             });
-            App.showToast('Da luu ket qua thanh cong!', 'success');
+            App.showToast('Đã lưu kết quả thành công!', 'success');
             await this.loadTodayCheckins();
         } catch (err) {
-            App.showToast('Loi khi luu ket qua', 'error');
+            App.showToast('Lỗi khi lưu kết quả', 'error');
         }
+    },
+
+    async saveDiary() {
+        const title = document.getElementById('captureDiaryTitle');
+        const content = document.getElementById('captureDiaryContent');
+
+        if (!content || !content.value.trim()) {
+            App.showToast('Hãy viết nội dung nhật ký trước khi lưu', 'error');
+            return;
+        }
+
+        const resultCard = document.getElementById('captureDiaryResultCard');
+        const loading = document.getElementById('captureDiaryAnalysisLoading');
+        const result = document.getElementById('captureDiaryAnalysisResult');
+
+        if (resultCard) resultCard.style.display = 'block';
+        if (loading) loading.style.display = 'block';
+        if (result) result.style.display = 'none';
+
+        // Run AI analysis
+        const analysis = await App.analyzeDiaryText(content.value, this.selectedMood);
+
+        // Save to DB
+        try {
+            await MoodDB.saveDiary({
+                title: title ? title.value.trim() : '',
+                content: content.value.trim(),
+                mood: this.selectedMood,
+                emotion: analysis.emotion,
+                stressLevel: analysis.stressLevel,
+                tags: [...this.selectedTags],
+                aiFeedback: analysis.feedback,
+                aiSuggestions: analysis.suggestions,
+            });
+
+            App.showToast('Đã lưu nhật ký thành công!', 'success');
+        } catch (err) {
+            App.showToast('Lỗi khi lưu nhật ký', 'error');
+        }
+
+        // Show analysis result
+        if (loading) loading.style.display = 'none';
+        if (result) result.style.display = 'block';
+
+        this.displayDiaryAnalysis(analysis);
+        this.resetDiaryForm();
+    },
+
+    displayDiaryAnalysis(data) {
+        const badge = document.getElementById('captureDiaryEmotionBadge');
+        const label = document.getElementById('captureDiaryEmotionLabel');
+        const meter = document.getElementById('captureDiaryStressMeter');
+        const meterValue = document.getElementById('captureDiaryStressValue');
+        const feedbackText = document.getElementById('captureAiFeedbackText');
+        const suggestionsList = document.getElementById('captureAiSuggestionsList');
+
+        if (badge) badge.className = `emotion-badge ${data.emotion}`;
+        if (label) label.textContent = App.getEmotionLabel(data.emotion);
+        if (meter) meter.style.width = data.stressLevel + '%';
+        if (meterValue) meterValue.textContent = `${data.stressLevel}/100 - ${data.stressLabel}`;
+        if (feedbackText) feedbackText.textContent = data.feedback;
+
+        if (suggestionsList) {
+            suggestionsList.innerHTML = data.suggestions
+                .map(s => `<li>${s}</li>`)
+                .join('');
+        }
+    },
+
+    resetDiaryForm() {
+        const title = document.getElementById('captureDiaryTitle');
+        const content = document.getElementById('captureDiaryContent');
+        const charCount = document.getElementById('captureCharCount');
+
+        if (title) title.value = '';
+        if (content) content.value = '';
+        if (charCount) charCount.textContent = '0';
+
+        document.querySelectorAll('.diary-column .mood-option').forEach(b => b.classList.remove('selected'));
+        document.querySelectorAll('.diary-column .tag-option').forEach(b => b.classList.remove('selected'));
+
+        this.selectedMood = null;
+        this.selectedTags = [];
     },
 
     async loadTodayCheckins() {

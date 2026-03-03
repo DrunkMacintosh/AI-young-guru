@@ -573,11 +573,24 @@ img {
 }
 
 .capture-page {
-    max-width: 800px;
+    max-width: 1200px;
     margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+}
+
+.capture-column,
+.diary-column {
     display: flex;
     flex-direction: column;
     gap: 24px;
+}
+
+@media (max-width: 900px) {
+    .capture-page {
+        grid-template-columns: 1fr;
+    }
 }
 
 .camera-container {

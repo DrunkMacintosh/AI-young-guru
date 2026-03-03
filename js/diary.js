@@ -58,7 +58,7 @@ const Diary = {
         const content = document.getElementById('diaryContent');
 
         if (!content || !content.value.trim()) {
-            App.showToast('Hay viet noi dung nhat ky truoc khi luu', 'error');
+            App.showToast('Hãy viết nội dung nhật ký trước khi lưu', 'error');
             return;
         }
 
@@ -86,9 +86,9 @@ const Diary = {
                 aiSuggestions: analysis.suggestions,
             });
 
-            App.showToast('Da luu nhat ky thanh cong!', 'success');
+            App.showToast('Đã lưu nhật ký thành công!', 'success');
         } catch (err) {
-            App.showToast('Loi khi luu nhat ky', 'error');
+            App.showToast('Lỗi khi lưu nhật ký', 'error');
         }
 
         // Show analysis result
@@ -155,7 +155,7 @@ const Diary = {
             container.innerHTML = `
                 <div class="no-data-placeholder">
                     <i class="fas fa-book-open"></i>
-                    <p>Chua co nhat ky nao. Hay bat dau viet!</p>
+                    <p>Chưa có nhật ký nào. Hãy bắt đầu viết!</p>
                 </div>
             `;
             return;
@@ -166,7 +166,7 @@ const Diary = {
                 <div class="entry-mood-icon">${App.getEmotionEmoji(d.emotion || d.mood)}</div>
                 <div class="entry-content">
                     <div class="entry-header">
-                        <span class="entry-title">${d.title || 'Khong co tieu de'}</span>
+                        <span class="entry-title">${d.title || 'Không có tiêu đề'}</span>
                         <span class="entry-date">${App.formatDate(d.date)} ${App.formatTime(d.timestamp)}</span>
                     </div>
                     <div class="entry-text">${d.content}</div>

@@ -86,7 +86,7 @@ const History = {
         MoodChart.drawLineChart('emotionLineChart', {
             labels,
             datasets: [
-                { label: 'Diem cam xuc', data: moodScores, color: MoodChart.colors.happy },
+                { label: 'Điểm cảm xúc', data: moodScores, color: MoodChart.colors.happy },
             ],
         }, { height: 350, maxValue: 100, minValue: 0 });
     },
@@ -128,7 +128,7 @@ const History = {
         const total = Object.values(counts).reduce((a, b) => a + b, 0);
 
         MoodChart.drawDonutChart('distributionChart', {
-            labels: ['Vui ve', 'Binh thuong', 'Buon', 'Stress'],
+            labels: ['Vui vẻ', 'Bình thường', 'Buồn', 'Stress'],
             values: [counts.happy, counts.neutral, counts.sad, counts.stressed],
             colors: [MoodChart.colors.happy, MoodChart.colors.neutral, MoodChart.colors.sad, MoodChart.colors.stressed],
         });
@@ -162,7 +162,7 @@ const History = {
             container.innerHTML = `
                 <div class="no-data-placeholder">
                     <i class="fas fa-stream"></i>
-                    <p>Chua co du lieu timeline</p>
+                    <p>Chưa có dữ liệu timeline</p>
                 </div>
             `;
             return;
@@ -171,10 +171,10 @@ const History = {
         container.innerHTML = sorted.slice(0, 20).map(entry => {
             const emotion = entry.emotion || entry.mood || 'neutral';
             const isPhoto = entry.scores !== undefined;
-            const typeLabel = isPhoto ? 'Check-in anh' : 'Nhat ky';
+            const typeLabel = isPhoto ? 'Check-in ảnh' : 'Nhật ký';
             const detail = isPhoto
-                ? `Do tin cay: ${entry.confidence || '--'}%`
-                : (entry.title || 'Khong co tieu de');
+                ? `Độ tin cậy: ${entry.confidence || '--'}%`
+                : (entry.title || 'Không có tiêu đề');
 
             return `
                 <div class="timeline-item ${emotion}">

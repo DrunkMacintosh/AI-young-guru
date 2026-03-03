@@ -51,7 +51,7 @@ const Summary = {
         const { weekStart, weekEnd } = this.getWeekDates();
 
         if (labelEl) {
-            labelEl.textContent = this.currentWeekOffset === 0 ? 'Tuan nay' : `${this.currentWeekOffset} tuan truoc`;
+            labelEl.textContent = this.currentWeekOffset === 0 ? 'Tuần này' : `${this.currentWeekOffset} tuần trước`;
         }
         if (rangeEl) {
             rangeEl.textContent = `${App.formatDate(weekStart)} - ${App.formatDate(weekEnd)}`;
@@ -144,7 +144,7 @@ const Summary = {
         MoodChart.drawLineChart('weekEmotionChart', {
             labels,
             datasets: [
-                { label: 'Tam trang', data: moodScores, color: MoodChart.colors.happy },
+                { label: 'Tâm trạng', data: moodScores, color: MoodChart.colors.happy },
                 { label: 'Stress', data: stressScores, color: MoodChart.colors.stressed },
             ],
         }, { height: 300, maxValue: 100, minValue: 0 });
@@ -155,7 +155,7 @@ const Summary = {
         if (!container) return;
 
         const allEntries = [...photos, ...diaries];
-        const dayNames = ['Thu 2', 'Thu 3', 'Thu 4', 'Thu 5', 'Thu 6', 'Thu 7', 'CN'];
+        const dayNames = ['Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6', 'Thứ 7', 'CN'];
 
         const html = [];
         for (let i = 0; i < 7; i++) {
@@ -215,7 +215,7 @@ const Summary = {
         const diaries = await MoodDB.getDiariesByDateRange(weekStart, weekEnd);
 
         if (photos.length === 0 && diaries.length === 0) {
-            App.showToast('Chua co du lieu trong tuan nay de tao bao cao', 'error');
+            App.showToast('Chưa có dữ liệu trong tuần này để tạo báo cáo', 'error');
             return;
         }
 
@@ -259,7 +259,7 @@ const Summary = {
             if (report) report.style.display = 'block';
             this.displayReport(summaryData);
             this.loadPastSummaries();
-            App.showToast('Da tao bao cao AI thanh cong!', 'success');
+            App.showToast('Đã tạo báo cáo AI thành công!', 'success');
         }, 500);
     },
 
@@ -323,7 +323,7 @@ const Summary = {
             container.innerHTML = `
                 <div class="no-data-placeholder">
                     <i class="fas fa-archive"></i>
-                    <p>Chua co bao cao nao truoc do</p>
+                    <p>Chưa có báo cáo nào trước đó</p>
                 </div>
             `;
             return;
@@ -332,8 +332,8 @@ const Summary = {
         container.innerHTML = summaries.map(s => `
             <div class="past-summary-item">
                 <div class="past-summary-info">
-                    <h4>Tuan ${App.formatDate(s.weekStart)} - ${App.formatDate(s.weekEnd)}</h4>
-                    <p>${s.totalPhotos || 0} anh, ${s.totalDiaries || 0} nhat ky</p>
+                    <h4>Tuần ${App.formatDate(s.weekStart)} - ${App.formatDate(s.weekEnd)}</h4>
+                    <p>${s.totalPhotos || 0} ảnh, ${s.totalDiaries || 0} nhật ký</p>
                 </div>
                 <div class="past-summary-score">${s.mentalScore}/100</div>
             </div>

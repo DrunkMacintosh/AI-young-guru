@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tong ket tuan - MoodLens</title>
+    <title>Tổng kết tuần - MoodLens</title>
     <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
@@ -29,32 +29,32 @@
             <li class="nav-item">
                 <a href="capture.html" class="nav-link">
                     <i class="fas fa-camera"></i>
-                    <span>Chup anh hom nay</span>
+                    <span>Chụp ảnh hôm nay</span>
                 </a>
             </li>
             <li class="nav-item">
                 <a href="diary.html" class="nav-link">
                     <i class="fas fa-book"></i>
-                    <span>Nhat ky</span>
+                    <span>Nhật ký</span>
                 </a>
             </li>
             <li class="nav-item">
                 <a href="history.html" class="nav-link">
                     <i class="fas fa-chart-line"></i>
-                    <span>Lich su cam xuc</span>
+                    <span>Lịch sử cảm xúc</span>
                 </a>
             </li>
             <li class="nav-item active">
                 <a href="summary.html" class="nav-link">
                     <i class="fas fa-calendar-week"></i>
-                    <span>Tong ket tuan</span>
+                    <span>Tổng kết tuần</span>
                 </a>
             </li>
         </ul>
         <div class="sidebar-footer">
             <div class="user-info">
                 <div class="avatar"><i class="fas fa-user"></i></div>
-                <span class="username">Nguoi dung</span>
+                <span class="username">Người dùng</span>
             </div>
         </div>
     </nav>
@@ -66,7 +66,7 @@
                 <i class="fas fa-bars"></i>
             </button>
             <div class="topbar-title">
-                <h1>Tong ket tuan</h1>
+                <h1>Tổng kết tuần</h1>
                 <p class="date-display" id="currentDate"></p>
             </div>
         </header>
@@ -80,7 +80,7 @@
                             <i class="fas fa-chevron-left"></i>
                         </button>
                         <div class="week-display">
-                            <h3 id="weekLabel">Tuan nay</h3>
+                            <h3 id="weekLabel">Tuần này</h3>
                             <p id="weekRange">24/02 - 02/03/2026</p>
                         </div>
                         <button class="btn btn-icon" id="nextWeekBtn">
@@ -88,7 +88,7 @@
                         </button>
                     </div>
                     <button class="btn btn-primary btn-lg" id="generateSummaryBtn">
-                        <i class="fas fa-wand-magic-sparkles"></i> Tao bao cao AI
+                        <i class="fas fa-wand-magic-sparkles"></i> Tạo báo cáo AI
                     </button>
                 </div>
             </section>
@@ -96,7 +96,7 @@
             <!-- Week Overview Stats -->
             <section class="card week-stats-card">
                 <div class="card-header">
-                    <h2><i class="fas fa-chart-simple"></i> Tong quan tuan</h2>
+                    <h2><i class="fas fa-chart-simple"></i> Tổng quan tuần</h2>
                 </div>
                 <div class="card-body">
                     <div class="week-stats-grid">
@@ -105,28 +105,28 @@
                                 <i class="fas fa-camera"></i>
                             </div>
                             <div class="week-stat-value" id="weekPhotoCount">0</div>
-                            <div class="week-stat-label">Anh da chup</div>
+                            <div class="week-stat-label">Ảnh đã chụp</div>
                         </div>
                         <div class="week-stat">
                             <div class="week-stat-icon">
                                 <i class="fas fa-book"></i>
                             </div>
                             <div class="week-stat-value" id="weekDiaryCount">0</div>
-                            <div class="week-stat-label">Nhat ky</div>
+                            <div class="week-stat-label">Nhật ký</div>
                         </div>
                         <div class="week-stat">
                             <div class="week-stat-icon mood-icon">
                                 <i class="fas fa-face-smile" id="weekDominantIcon"></i>
                             </div>
                             <div class="week-stat-value" id="weekDominantMood">--</div>
-                            <div class="week-stat-label">Cam xuc chu dao</div>
+                            <div class="week-stat-label">Cảm xúc chủ đạo</div>
                         </div>
                         <div class="week-stat">
                             <div class="week-stat-icon stress-icon">
                                 <i class="fas fa-gauge-high"></i>
                             </div>
                             <div class="week-stat-value" id="weekStressLevel">--</div>
-                            <div class="week-stat-label">Muc stress TB</div>
+                            <div class="week-stat-label">Mức stress TB</div>
                         </div>
                     </div>
                 </div>
@@ -135,7 +135,7 @@
             <!-- Week Emotion Chart -->
             <section class="card week-chart-card">
                 <div class="card-header">
-                    <h2><i class="fas fa-chart-area"></i> Bieu do cam xuc trong tuan</h2>
+                    <h2><i class="fas fa-chart-area"></i> Biểu đồ cảm xúc trong tuần</h2>
                 </div>
                 <div class="card-body">
                     <div class="chart-container">
@@ -150,7 +150,7 @@
             <!-- AI Summary Report -->
             <section class="card ai-summary-card" id="aiSummaryCard">
                 <div class="card-header">
-                    <h2><i class="fas fa-robot"></i> Bao cao AI</h2>
+                    <h2><i class="fas fa-robot"></i> Báo cáo AI</h2>
                     <span class="badge badge-ai">Powered by AI</span>
                 </div>
                 <div class="card-body">
@@ -159,15 +159,15 @@
                         <div class="placeholder-illustration">
                             <i class="fas fa-wand-magic-sparkles"></i>
                         </div>
-                        <h3>Chua co bao cao cho tuan nay</h3>
-                        <p>Nhan nut "Tao bao cao AI" de AI phan tich toan bo du lieu nhat ky va hinh anh trong tuan va dua ra bao cao tong hop.</p>
+                        <h3>Chưa có báo cáo cho tuần này</h3>
+                        <p>Nhấn nút "Tạo báo cáo AI" để AI phân tích toàn bộ dữ liệu nhật ký và hình ảnh trong tuần và đưa ra báo cáo tổng hợp.</p>
                     </div>
 
                     <!-- Loading -->
                     <div class="summary-loading" id="summaryLoading" style="display:none;">
                         <div class="loading-spinner"><div class="spinner"></div></div>
-                        <h3>AI dang phan tich du lieu cua ban...</h3>
-                        <p>Dang tong hop thong tin tu nhat ky va bieu do cam xuc</p>
+                        <h3>AI đang phân tích dữ liệu của bạn...</h3>
+                        <p>Đang tổng hợp thông tin từ nhật ký và biểu đồ cảm xúc</p>
                         <div class="loading-progress">
                             <div class="progress-bar">
                                 <div class="progress-fill" id="summaryProgress"></div>
@@ -180,7 +180,7 @@
                     <div class="summary-report" id="summaryReport" style="display:none;">
                         <!-- Overall Assessment -->
                         <div class="report-section">
-                            <h3><i class="fas fa-clipboard-check"></i> Danh gia tong the</h3>
+                            <h3><i class="fas fa-clipboard-check"></i> Đánh giá tổng thể</h3>
                             <div class="overall-score">
                                 <div class="score-circle" id="overallScoreCircle">
                                     <svg viewBox="0 0 120 120">
@@ -188,7 +188,7 @@
                                         <circle class="score-fill" cx="60" cy="60" r="54" id="scoreFillCircle"></circle>
                                     </svg>
                                     <div class="score-value" id="overallScore">--</div>
-                                    <div class="score-label">Suc khoe tinh than</div>
+                                    <div class="score-label">Sức khỏe tinh thần</div>
                                 </div>
                                 <div class="score-description" id="overallDescription">
                                     <p></p>
@@ -198,48 +198,48 @@
 
                         <!-- Emotion Summary -->
                         <div class="report-section">
-                            <h3><i class="fas fa-heart-pulse"></i> Tong hop cam xuc</h3>
+                            <h3><i class="fas fa-heart-pulse"></i> Tổng hợp cảm xúc</h3>
                             <div class="emotion-summary-content" id="emotionSummaryContent"></div>
                         </div>
 
                         <!-- Stress Analysis -->
                         <div class="report-section">
-                            <h3><i class="fas fa-head-side-virus"></i> Phan tich stress</h3>
+                            <h3><i class="fas fa-head-side-virus"></i> Phân tích stress</h3>
                             <div class="stress-analysis-content" id="stressAnalysisContent"></div>
                         </div>
 
                         <!-- Key Insights -->
                         <div class="report-section">
-                            <h3><i class="fas fa-lightbulb"></i> Nhung dieu dang chu y</h3>
+                            <h3><i class="fas fa-lightbulb"></i> Những điều đáng chú ý</h3>
                             <div class="insights-list" id="insightsList"></div>
                         </div>
 
                         <!-- Recommendations -->
                         <div class="report-section">
-                            <h3><i class="fas fa-hand-holding-heart"></i> Khuyen nghi</h3>
+                            <h3><i class="fas fa-hand-holding-heart"></i> Khuyến nghị</h3>
                             <div class="recommendations-list" id="recommendationsList"></div>
                         </div>
 
                         <!-- Comparison with Last Week -->
                         <div class="report-section">
-                            <h3><i class="fas fa-arrow-right-arrow-left"></i> So sanh voi tuan truoc</h3>
+                            <h3><i class="fas fa-arrow-right-arrow-left"></i> So sánh với tuần trước</h3>
                             <div class="comparison-content" id="comparisonContent">
                                 <div class="comparison-item">
-                                    <span class="comp-label">Muc stress</span>
+                                    <span class="comp-label">Mức stress</span>
                                     <span class="comp-change" id="stressChange">
-                                        <i class="fas fa-minus"></i> Khong du du lieu
+                                        <i class="fas fa-minus"></i> Không đủ dữ liệu
                                     </span>
                                 </div>
                                 <div class="comparison-item">
-                                    <span class="comp-label">Cam xuc tich cuc</span>
+                                    <span class="comp-label">Cảm xúc tích cực</span>
                                     <span class="comp-change" id="positiveChange">
-                                        <i class="fas fa-minus"></i> Khong du du lieu
+                                        <i class="fas fa-minus"></i> Không đủ dữ liệu
                                     </span>
                                 </div>
                                 <div class="comparison-item">
-                                    <span class="comp-label">So lan check-in</span>
+                                    <span class="comp-label">Số lần check-in</span>
                                     <span class="comp-change" id="checkinChange">
-                                        <i class="fas fa-minus"></i> Khong du du lieu
+                                        <i class="fas fa-minus"></i> Không đủ dữ liệu
                                     </span>
                                 </div>
                             </div>
@@ -251,13 +251,13 @@
             <!-- Past Week Summaries -->
             <section class="card past-summaries-card">
                 <div class="card-header">
-                    <h2><i class="fas fa-folder-open"></i> Bao cao cac tuan truoc</h2>
+                    <h2><i class="fas fa-folder-open"></i> Báo cáo các tuần trước</h2>
                 </div>
                 <div class="card-body">
                     <div class="past-summaries-list" id="pastSummariesList">
                         <div class="no-data-placeholder">
                             <i class="fas fa-archive"></i>
-                            <p>Chua co bao cao nao truoc do</p>
+                            <p>Chưa có báo cáo nào trước đó</p>
                         </div>
                     </div>
                 </div>

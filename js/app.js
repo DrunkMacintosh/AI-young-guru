@@ -40,7 +40,7 @@ const App = {
         const el = document.getElementById('currentDate');
         if (!el) return;
         const now = new Date();
-        const days = ['Chu nhat', 'Thu 2', 'Thu 3', 'Thu 4', 'Thu 5', 'Thu 6', 'Thu 7'];
+        const days = ['Chủ nhật', 'Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6', 'Thứ 7'];
         const months = ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12'];
         el.textContent = `${days[now.getDay()]}, ${now.getDate()}/${months[now.getMonth()]}/${now.getFullYear()}`;
     },
@@ -124,13 +124,13 @@ const App = {
     /** Get emotion label in Vietnamese */
     getEmotionLabel(emotion) {
         const labels = {
-            happy: 'Vui ve',
-            good: 'Tot',
-            neutral: 'Binh thuong',
-            sad: 'Buon',
+            happy: 'Vui vẻ',
+            good: 'Tốt',
+            neutral: 'Bình thường',
+            sad: 'Buồn',
             stressed: 'Stress',
         };
-        return labels[emotion] || 'Khong xac dinh';
+        return labels[emotion] || 'Không xác định';
     },
 
     /** AI Mock: Simulate photo emotion analysis */
@@ -190,9 +190,9 @@ const App = {
                 let stressLevel = 30;
 
                 const lowerText = text.toLowerCase();
-                const happyWords = ['vui', 'hanh phuc', 'tuyet voi', 'tot', 'yeu', 'cuoi', 'thanh cong', 'hat', 'nhay'];
-                const sadWords = ['buon', 'co don', 'that vong', 'chan', 'met', 'khoc', 'nho', 'mat mat'];
-                const stressWords = ['stress', 'ap luc', 'lo lang', 'so', 'deadline', 'qua tai', 'kiet suc', 'mat ngu', 'dau dau'];
+                const happyWords = ['vui', 'hạnh phúc', 'tuyệt vời', 'tốt', 'yêu', 'cười', 'thành công', 'hát', 'nhảy'];
+                const sadWords = ['buồn', 'cô đơn', 'thất vọng', 'chán', 'mệt', 'khóc', 'nhớ', 'mất mát'];
+                const stressWords = ['stress', 'áp lực', 'lo lắng', 'sợ', 'deadline', 'quá tải', 'kiệt sức', 'mất ngủ', 'đau đầu'];
 
                 let happyScore = 0, sadScore = 0, stressScore = 0;
                 happyWords.forEach(w => { if (lowerText.includes(w)) happyScore++; });
@@ -214,44 +214,44 @@ const App = {
 
                 const feedbacks = {
                     happy: [
-                        'Nhat ky cua ban the hien mot tam trang rat tich cuc! Tiep tuc duy tri nhe.',
-                        'Co ve ban dang co mot ngay tuyet voi. Nhung cam xuc tich cuc se giup tang cuong suc khoe tinh than.',
+                        'Nhật ký của bạn thể hiện một tâm trạng rất tích cực! Tiếp tục duy trì nhé.',
+                        'Có vẻ bạn đang có một ngày tuyệt vời. Những cảm xúc tích cực sẽ giúp tăng cường sức khỏe tinh thần.',
                     ],
                     neutral: [
-                        'Tam trang cua ban kha on dinh hom nay. Day la mot dau hieu tot cho suc khoe tinh than.',
-                        'Ban dang o trang thai can bang. Hay tranh thu lam nhung dieu ban thich de nang cao tam trang.',
+                        'Tâm trạng của bạn khá ổn định hôm nay. Đây là một dấu hiệu tốt cho sức khỏe tinh thần.',
+                        'Bạn đang ở trạng thái cân bằng. Hãy tranh thủ làm những điều bạn thích để nâng cao tâm trạng.',
                     ],
                     sad: [
-                        'Nhat ky cho thay ban dang co chut buon. Hay nho rang cam xuc nay la tam thoi va se qua di.',
-                        'Co ve ban dang trai qua giai doan kho khan. Hay chia se voi nguoi than hoac ban be nhe.',
+                        'Nhật ký cho thấy bạn đang có chút buồn. Hãy nhớ rằng cảm xúc này là tạm thời và sẽ qua đi.',
+                        'Có vẻ bạn đang trải qua giai đoạn khó khăn. Hãy chia sẻ với người thân hoặc bạn bè nhé.',
                     ],
                     stressed: [
-                        'Muc do stress hom nay kha cao. Hay thu nghi ngoi va thuc hanh cac bai tap thu gian.',
-                        'Ban dang chiu nhieu ap luc. Hay uu tien giac ngu va danh thoi gian cho ban than.',
+                        'Mức độ stress hôm nay khá cao. Hãy thử nghỉ ngơi và thực hành các bài tập thư giãn.',
+                        'Bạn đang chịu nhiều áp lực. Hãy ưu tiên giấc ngủ và dành thời gian cho bản thân.',
                     ],
                 };
 
                 const suggestions = {
                     happy: [
-                        'Ghi lai nhung dieu tot dep de doc lai khi can',
-                        'Chia se niem vui voi nguoi xung quanh',
-                        'Duy tri nhung hoat dong mang lai niem vui',
+                        'Ghi lại những điều tốt đẹp để đọc lại khi cần',
+                        'Chia sẻ niềm vui với người xung quanh',
+                        'Duy trì những hoạt động mang lại niềm vui',
                     ],
                     neutral: [
-                        'Thu mot hoat dong moi de tao cam hung',
-                        'Di dao ngoai troi 15-20 phut',
-                        'Nghe nhac hoac doc sach yeu thich',
+                        'Thử một hoạt động mới để tạo cảm hứng',
+                        'Đi dạo ngoài trời 15-20 phút',
+                        'Nghe nhạc hoặc đọc sách yêu thích',
                     ],
                     sad: [
-                        'Goi dien cho mot nguoi ban than tin tuong',
-                        'Viet ra 3 dieu ban biet on hom nay',
-                        'Thu tap the duc nhe de giai phong endorphin',
+                        'Gọi điện cho một người bạn thân tin tưởng',
+                        'Viết ra 3 điều bạn biết ơn hôm nay',
+                        'Thử tập thể dục nhẹ để giải phóng endorphin',
                     ],
                     stressed: [
-                        'Thuc hanh hit tho sau 4-7-8 trong 5 phut',
-                        'Lap danh sach uu tien cong viec',
-                        'Nghi giai lao moi 45 phut lam viec',
-                        'Han che caffeine va man hinh truoc khi ngu',
+                        'Thực hành hít thở sâu 4-7-8 trong 5 phút',
+                        'Lập danh sách ưu tiên công việc',
+                        'Nghỉ giải lao mỗi 45 phút làm việc',
+                        'Hạn chế caffeine và màn hình trước khi ngủ',
                     ],
                 };
 
@@ -261,7 +261,7 @@ const App = {
                 resolve({
                     emotion,
                     stressLevel,
-                    stressLabel: stressLevel <= 30 ? 'Thap' : stressLevel <= 60 ? 'Trung binh' : 'Cao',
+                    stressLabel: stressLevel <= 30 ? 'Thấp' : stressLevel <= 60 ? 'Trung bình' : 'Cao',
                     feedback: feedbackList[Math.floor(Math.random() * feedbackList.length)],
                     suggestions: suggestionList,
                 });
@@ -311,9 +311,9 @@ const App = {
 
                 // Generate description
                 const descriptions = {
-                    high: 'Tuan nay suc khoe tinh than cua ban rat tot! Ban co nhieu cam xuc tich cuc va muc stress thap. Hay tiep tuc duy tri loi song lanh manh nay.',
-                    medium: 'Suc khoe tinh than cua ban o muc on dinh trong tuan nay. Co nhung luc thang tram nhung nhin chung ban dang kiem soat tot cam xuc cua minh.',
-                    low: 'Tuan nay ban dang trai qua nhieu cam xuc tieu cuc va muc stress cao. Hay dac biet chu y den viec nghi ngoi va cham soc ban than.',
+                    high: 'Tuần này sức khỏe tinh thần của bạn rất tốt! Bạn có nhiều cảm xúc tích cực và mức stress thấp. Hãy tiếp tục duy trì lối sống lành mạnh này.',
+                    medium: 'Sức khỏe tinh thần của bạn ở mức ổn định trong tuần này. Có những lúc thăng trầm nhưng nhìn chung bạn đang kiểm soát tốt cảm xúc của mình.',
+                    low: 'Tuần này bạn đang trải qua nhiều cảm xúc tiêu cực và mức stress cao. Hãy đặc biệt chú ý đến việc nghỉ ngơi và chăm sóc bản thân.',
                 };
 
                 let description;
@@ -324,41 +324,41 @@ const App = {
                 // Insights
                 const insights = [];
                 if (emotionCounts.happy > totalEntries / 2) {
-                    insights.push('Ban co hon 50% thoi gian cam thay vui ve - day la dau hieu tuyet voi!');
+                    insights.push('Bạn có hơn 50% thời gian cảm thấy vui vẻ - đây là dấu hiệu tuyệt vời!');
                 }
                 if (emotionCounts.stressed >= 3) {
-                    insights.push('Muc stress xuat hien thuong xuyen. Nen xem xet nguyen nhan va cach giam stress.');
+                    insights.push('Mức stress xuất hiện thường xuyên. Nên xem xét nguyên nhân và cách giảm stress.');
                 }
                 if (totalEntries >= 7) {
-                    insights.push('Ban da check-in moi ngay trong tuan - su kien tri nay rat tot cho viec theo doi suc khoe tinh than!');
+                    insights.push('Bạn đã check-in mỗi ngày trong tuần - sự kiên trì này rất tốt cho việc theo dõi sức khỏe tinh thần!');
                 }
                 if (avgStress > 60) {
-                    insights.push('Muc stress trung binh kha cao (' + avgStress + '/100). Can chu y giam tai va nghi ngoi nhieu hon.');
+                    insights.push('Mức stress trung bình khá cao (' + avgStress + '/100). Cần chú ý giảm tải và nghỉ ngơi nhiều hơn.');
                 }
                 if (insights.length === 0) {
-                    insights.push('Tiep tuc ghi nhat ky va check-in hang ngay de AI co the phan tich chinh xac hon.');
+                    insights.push('Tiếp tục ghi nhật ký và check-in hàng ngày để AI có thể phân tích chính xác hơn.');
                 }
 
                 // Recommendations
                 const recommendations = [];
                 if (avgStress > 50) {
-                    recommendations.push('Thuc hanh thien dinh mindfulness 10 phut moi ngay');
-                    recommendations.push('Giam bot cong viec va dac biet chu y den giac ngu');
+                    recommendations.push('Thực hành thiền định mindfulness 10 phút mỗi ngày');
+                    recommendations.push('Giảm bớt công việc và đặc biệt chú ý đến giấc ngủ');
                 }
                 if (emotionCounts.sad >= 2) {
-                    recommendations.push('Ket noi voi ban be va gia dinh nhieu hon');
-                    recommendations.push('Thu cac hoat dong ngoai troi nhu di bo hoac chay bo');
+                    recommendations.push('Kết nối với bạn bè và gia đình nhiều hơn');
+                    recommendations.push('Thử các hoạt động ngoài trời như đi bộ hoặc chạy bộ');
                 }
                 if (positiveRatio > 0.5) {
-                    recommendations.push('Ghi lai nhung dieu lam ban vui de lam "ngan hang hanh phuc"');
+                    recommendations.push('Ghi lại những điều làm bạn vui để làm "ngân hàng hạnh phúc"');
                 }
-                recommendations.push('Duy tri thoi gian bieu on dinh: ngu du giac, an uong lanh manh');
+                recommendations.push('Duy trì thời gian biểu ổn định: ngủ đủ giấc, ăn uống lành mạnh');
 
                 // Emotion summary text
-                const emotionSummary = `Trong tuan nay, ban da trai qua: ${emotionCounts.happy} lan vui ve, ${emotionCounts.neutral} lan binh thuong, ${emotionCounts.sad} lan buon, va ${emotionCounts.stressed} lan stress. Cam xuc chu dao la "${App.getEmotionLabel(dominantEmotion)}".`;
+                const emotionSummary = `Trong tuần này, bạn đã trải qua: ${emotionCounts.happy} lần vui vẻ, ${emotionCounts.neutral} lần bình thường, ${emotionCounts.sad} lần buồn, và ${emotionCounts.stressed} lần stress. Cảm xúc chủ đạo là "${App.getEmotionLabel(dominantEmotion)}".`;
 
                 // Stress analysis text
-                const stressAnalysis = `Muc stress trung binh trong tuan la ${avgStress}/100 (${avgStress <= 30 ? 'Thap' : avgStress <= 60 ? 'Trung binh' : 'Cao'}). ${avgStress > 50 ? 'Ban nen chu y giam stress bang cac phuong phap thu gian.' : 'Muc stress cua ban dang trong tam kiem soat tot.'}`;
+                const stressAnalysis = `Mức stress trung bình trong tuần là ${avgStress}/100 (${avgStress <= 30 ? 'Thấp' : avgStress <= 60 ? 'Trung bình' : 'Cao'}). ${avgStress > 50 ? 'Bạn nên chú ý giảm stress bằng các phương pháp thư giãn.' : 'Mức stress của bạn đang trong tầm kiểm soát tốt.'}`;
 
                 resolve({
                     mentalScore,

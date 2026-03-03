@@ -24,9 +24,9 @@ const Dashboard = {
                 <div class="emotion-icon">${App.getEmotionEmoji(latest.emotion)}</div>
                 <h3 class="emotion-label">${App.getEmotionLabel(latest.emotion)}</h3>
                 <p style="color: var(--text-muted); font-size: 0.85rem;">
-                    Check-in luc ${App.formatTime(latest.timestamp)}
+                    Check-in lúc ${App.formatTime(latest.timestamp)}
                 </p>
-                ${todayPhotos.length > 1 ? `<p style="color: var(--text-muted); font-size: 0.8rem; margin-top: 8px;">${todayPhotos.length} lan check-in hom nay</p>` : ''}
+                ${todayPhotos.length > 1 ? `<p style="color: var(--text-muted); font-size: 0.8rem; margin-top: 8px;">${todayPhotos.length} lần check-in hôm nay</p>` : ''}
             </div>
         `;
     },
@@ -89,7 +89,7 @@ const Dashboard = {
         MoodChart.drawLineChart('miniChart', {
             labels,
             datasets: [
-                { label: 'Tam trang', data: moodScores, color: MoodChart.colors.happy },
+                { label: 'Tâm trạng', data: moodScores, color: MoodChart.colors.happy },
                 { label: 'Stress', data: stressScores, color: MoodChart.colors.stressed },
             ],
         }, { height: 250, maxValue: 100, minValue: 0 });
@@ -107,7 +107,7 @@ const Dashboard = {
                 <div class="entry-mood-icon">${App.getEmotionEmoji(d.emotion || d.mood)}</div>
                 <div class="entry-content">
                     <div class="entry-header">
-                        <span class="entry-title">${d.title || 'Khong co tieu de'}</span>
+                        <span class="entry-title">${d.title || 'Không có tiêu đề'}</span>
                         <span class="entry-date">${App.formatDate(d.date)}</span>
                     </div>
                     <div class="entry-text">${d.content || ''}</div>

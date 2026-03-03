@@ -161,7 +161,7 @@ const History = {
         if (sorted.length === 0) {
             container.innerHTML = `
                 <div class="no-data-placeholder">
-                    <i class="fas fa-stream"></i>
+                    <div class="placeholder-dot"></div>
                     <p>Chưa có dữ liệu timeline</p>
                 </div>
             `;
@@ -180,7 +180,7 @@ const History = {
                 <div class="timeline-item ${emotion}">
                     <div class="timeline-date">${App.formatDate(entry.date)} ${App.formatTime(entry.timestamp)}</div>
                     <div class="timeline-content">
-                        <div class="timeline-emoji">${App.getEmotionEmoji(emotion)}</div>
+                        <div class="timeline-dot ${emotion}"></div>
                         <div class="timeline-text">
                             <strong>${App.getEmotionLabel(emotion)} - ${typeLabel}</strong>
                             <small>${detail}</small>

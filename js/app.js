@@ -8,6 +8,7 @@ const App = {
     async init() {
         await MoodDB.init();
         this.initSidebar();
+        this.initThemeToggle();
         this.setCurrentDate();
     },
 
@@ -45,6 +46,27 @@ const App = {
         el.textContent = `${days[now.getDay()]}, ${now.getDate()}/${months[now.getMonth()]}/${now.getFullYear()}`;
     },
 
+    /** Initialize theme toggle (light/dark mode) */
+    initThemeToggle() {
+        const toggle = document.getElementById('themeToggle');
+        const saved = localStorage.getItem('moodlens-theme');
+        if (saved === 'dark') {
+            document.documentElement.setAttribute('data-theme', 'dark');
+        }
+        if (toggle) {
+            toggle.addEventListener('click', () => {
+                const current = document.documentElement.getAttribute('data-theme');
+                const next = current === 'dark' ? 'light' : 'dark';
+                if (next === 'dark') {
+                    document.documentElement.setAttribute('data-theme', 'dark');
+                } else {
+                    document.documentElement.removeAttribute('data-theme');
+                }
+                localStorage.setItem('moodlens-theme', next);
+            });
+        }
+    },
+
     /** Show a toast notification */
     showToast(message, type = 'info', duration = 3000) {
         const existing = document.querySelector('.toast');
@@ -52,14 +74,7 @@ const App = {
 
         const toast = document.createElement('div');
         toast.className = `toast ${type}`;
-
-        const icons = {
-            success: 'fas fa-check-circle',
-            error: 'fas fa-exclamation-circle',
-            info: 'fas fa-info-circle',
-        };
-
-        toast.innerHTML = `<i class="${icons[type] || icons.info}"></i><span>${message}</span>`;
+        toast.innerHTML = `<span class="toast-dot"></span><span>${message}</span>`;
         document.body.appendChild(toast);
 
         setTimeout(() => {
@@ -109,16 +124,17 @@ const App = {
         return d.toISOString().split('T')[0];
     },
 
-    /** Get emotion emoji */
+    /** Get emotion visual indicator (colored dot) */
     getEmotionEmoji(emotion) {
-        const emojis = {
-            happy: '<i class="fas fa-face-laugh-beam" style="color: #00b894"></i>',
-            good: '<i class="fas fa-face-smile" style="color: #00cec9"></i>',
-            neutral: '<i class="fas fa-face-meh" style="color: #fdcb6e"></i>',
-            sad: '<i class="fas fa-face-frown" style="color: #0984e3"></i>',
-            stressed: '<i class="fas fa-face-tired" style="color: #e17055"></i>',
+        const colors = {
+            happy: '#A8E6A1',
+            good: '#A8E6A1',
+            neutral: '#A3D5FF',
+            sad: '#FFC89A',
+            stressed: '#FF9E9E',
         };
-        return emojis[emotion] || emojis.neutral;
+        const color = colors[emotion] || colors.neutral;
+        return `<span style="display:inline-block;width:14px;height:14px;border-radius:50%;background:${color};vertical-align:middle;"></span>`;
     },
 
     /** Get emotion label in Vietnamese */

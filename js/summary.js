@@ -164,7 +164,7 @@ const Summary = {
             const dateStr = d.toISOString().split('T')[0];
 
             const dayEntries = allEntries.filter(e => e.date === dateStr);
-            let emoji = '<i class="fas fa-minus" style="color: var(--text-muted)"></i>';
+            let dotClass = 'empty';
             let label = '--';
 
             if (dayEntries.length > 0) {
@@ -174,14 +174,14 @@ const Summary = {
                     counts[em] = (counts[em] || 0) + 1;
                 });
                 const dominant = Object.entries(counts).sort((a, b) => b[1] - a[1])[0][0];
-                emoji = App.getEmotionEmoji(dominant);
+                dotClass = dominant;
                 label = App.getEmotionLabel(dominant);
             }
 
             html.push(`
                 <div class="day-mood">
                     <div class="day-name">${dayNames[i]}</div>
-                    <div class="day-emoji">${emoji}</div>
+                    <div class="day-dot ${dotClass}"></div>
                     <div class="day-label">${label}</div>
                 </div>
             `);
@@ -275,9 +275,9 @@ const Summary = {
             const offset = circumference - (data.mentalScore / 100) * circumference;
             fillCircle.style.strokeDashoffset = offset;
 
-            if (data.mentalScore >= 70) fillCircle.style.stroke = '#00b894';
-            else if (data.mentalScore >= 45) fillCircle.style.stroke = '#fdcb6e';
-            else fillCircle.style.stroke = '#e17055';
+            if (data.mentalScore >= 70) fillCircle.style.stroke = '#A8E6A1';
+            else if (data.mentalScore >= 45) fillCircle.style.stroke = '#A3D5FF';
+            else fillCircle.style.stroke = '#FF9E9E';
         }
         if (descEl) descEl.innerHTML = `<p>${data.description}</p>`;
 
@@ -294,7 +294,7 @@ const Summary = {
         if (insightsList) {
             insightsList.innerHTML = data.insights.map(insight => `
                 <div class="insight-item">
-                    <i class="fas fa-circle-info"></i>
+                    <span class="item-dot insight"></span>
                     <span class="insight-text">${insight}</span>
                 </div>
             `).join('');
@@ -305,7 +305,7 @@ const Summary = {
         if (recList) {
             recList.innerHTML = data.recommendations.map(rec => `
                 <div class="recommendation-item">
-                    <i class="fas fa-hand-holding-heart"></i>
+                    <span class="item-dot recommendation"></span>
                     <span class="recommendation-text">${rec}</span>
                 </div>
             `).join('');
@@ -322,7 +322,7 @@ const Summary = {
         if (summaries.length === 0) {
             container.innerHTML = `
                 <div class="no-data-placeholder">
-                    <i class="fas fa-archive"></i>
+                    <div class="placeholder-dot"></div>
                     <p>Chưa có báo cáo nào trước đó</p>
                 </div>
             `;

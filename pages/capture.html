@@ -3,165 +3,98 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Chụp ảnh hôm nay - MoodLens</title>
+    <title>Kiểm tra hôm nay - MoodLens</title>
     <link rel="stylesheet" href="../css/style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
-<body>
-    <!-- Sidebar Navigation -->
+<body class="app-body">
     <nav class="sidebar" id="sidebar">
         <div class="sidebar-header">
-            <div class="logo">
-                <i class="fas fa-brain"></i>
-                <span>MoodLens</span>
-            </div>
-            <button class="sidebar-toggle" id="sidebarToggle">
-                <i class="fas fa-bars"></i>
-            </button>
+            <span class="logo">MoodLens</span>
+            <button class="sidebar-toggle" id="sidebarToggle">Đóng</button>
         </div>
         <ul class="nav-menu">
-            <li class="nav-item">
-                <a href="../index.html" class="nav-link">
-                    <i class="fas fa-home"></i>
-                    <span>Dashboard</span>
-                </a>
-            </li>
-            <li class="nav-item active">
-                <a href="capture.html" class="nav-link">
-                    <i class="fas fa-camera"></i>
-                    <span>Chụp ảnh hôm nay</span>
-                </a>
-            </li>
-            <li class="nav-item">
-                <a href="diary.html" class="nav-link">
-                    <i class="fas fa-book"></i>
-                    <span>Nhật ký</span>
-                </a>
-            </li>
-            <li class="nav-item">
-                <a href="history.html" class="nav-link">
-                    <i class="fas fa-chart-line"></i>
-                    <span>Lịch sử cảm xúc</span>
-                </a>
-            </li>
-            <li class="nav-item">
-                <a href="summary.html" class="nav-link">
-                    <i class="fas fa-calendar-week"></i>
-                    <span>Tổng kết tuần</span>
-                </a>
-            </li>
+            <li class="nav-item"><a href="dashboard.html" class="nav-link">Tổng quan</a></li>
+            <li class="nav-item active"><a href="capture.html" class="nav-link">Kiểm tra hôm nay</a></li>
+            <li class="nav-item"><a href="diary.html" class="nav-link">Nhật ký</a></li>
+            <li class="nav-item"><a href="history.html" class="nav-link">Lịch sử</a></li>
+            <li class="nav-item"><a href="summary.html" class="nav-link">Báo cáo tuần</a></li>
         </ul>
         <div class="sidebar-footer">
-            <div class="user-info">
-                <div class="avatar"><i class="fas fa-user"></i></div>
-                <span class="username">Người dùng</span>
-            </div>
+            <button class="theme-toggle" id="themeToggle">
+                <span>Chế độ tối</span>
+                <div class="toggle-switch"></div>
+            </button>
         </div>
     </nav>
 
-    <!-- Main Content -->
     <main class="main-content">
         <header class="topbar">
-            <button class="mobile-menu-btn" id="mobileMenuBtn">
-                <i class="fas fa-bars"></i>
-            </button>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">Menu</button>
             <div class="topbar-title">
-                <h1>Chụp ảnh hôm nay</h1>
+                <h1>Kiểm tra hôm nay</h1>
                 <p class="date-display" id="currentDate"></p>
             </div>
         </header>
 
         <div class="page-content capture-page">
-            <!-- Left Column: Camera / Upload Section -->
+            <!-- Left Column: Capture -->
             <div class="capture-column">
                 <section class="card capture-card">
                     <div class="card-header">
-                        <h2><i class="fas fa-camera-retro"></i> Chụp ảnh của bạn</h2>
+                        <h2>Chụp ảnh của bạn</h2>
                     </div>
                     <div class="card-body">
                         <div class="capture-area" id="captureArea">
-                            <!-- Camera Preview -->
                             <div class="camera-container" id="cameraContainer" style="display:none;">
                                 <video id="cameraPreview" autoplay playsinline></video>
-                                <div class="camera-overlay">
-                                    <div class="face-guide"></div>
-                                </div>
+                                <div class="camera-overlay"><div class="face-guide"></div></div>
                                 <div class="camera-controls">
-                                    <button class="btn btn-capture" id="captureBtn">
-                                        <i class="fas fa-circle"></i>
-                                    </button>
-                                    <button class="btn btn-outline" id="switchCameraBtn">
-                                        <i class="fas fa-rotate"></i>
-                                    </button>
+                                    <button class="btn-capture" id="captureBtn">Chụp</button>
+                                    <button class="btn btn-outline btn-sm" id="switchCameraBtn">Đổi cam</button>
                                 </div>
                             </div>
 
-                            <!-- Upload Area -->
                             <div class="upload-area" id="uploadArea">
-                                <div class="upload-icon">
-                                    <i class="fas fa-cloud-arrow-up"></i>
-                                </div>
+                                <div class="upload-dot"></div>
                                 <h3>Tải ảnh lên hoặc chụp ảnh</h3>
                                 <p>Kéo thả ảnh vào đây hoặc nhấn để chọn file</p>
                                 <input type="file" id="fileInput" accept="image/*" hidden>
                                 <div class="upload-buttons">
-                                    <button class="btn btn-primary" id="openCameraBtn">
-                                        <i class="fas fa-camera"></i> Mở Camera
-                                    </button>
-                                    <button class="btn btn-outline" id="chooseFileBtn">
-                                        <i class="fas fa-folder-open"></i> Chọn từ thư viện
-                                    </button>
+                                    <button class="btn btn-primary" id="openCameraBtn">Mở Camera</button>
+                                    <button class="btn btn-outline" id="chooseFileBtn">Chọn từ thư viện</button>
                                 </div>
                             </div>
 
-                            <!-- Preview Area -->
                             <div class="preview-area" id="previewArea" style="display:none;">
                                 <img id="previewImage" alt="Preview">
                                 <canvas id="captureCanvas" style="display:none;"></canvas>
                                 <div class="preview-actions">
-                                    <button class="btn btn-outline" id="retakeBtn">
-                                        <i class="fas fa-arrow-rotate-left"></i> Chụp lại
-                                    </button>
-                                    <button class="btn btn-primary" id="analyzeBtn">
-                                        <i class="fas fa-wand-magic-sparkles"></i> Phân tích cảm xúc
-                                    </button>
+                                    <button class="btn btn-outline" id="retakeBtn">Chụp lại</button>
+                                    <button class="btn btn-primary" id="analyzeBtn">Phân tích cảm xúc</button>
                                 </div>
                             </div>
                         </div>
                     </div>
                 </section>
 
-                <!-- Analysis Result -->
                 <section class="card result-card" id="resultCard" style="display:none;">
                     <div class="card-header">
-                        <h2><i class="fas fa-magnifying-glass-chart"></i> Kết quả phân tích</h2>
+                        <h2>Kết quả phân tích</h2>
                     </div>
                     <div class="card-body">
-                        <!-- Loading State -->
                         <div class="analysis-loading" id="analysisLoading">
-                            <div class="loading-spinner">
-                                <div class="spinner"></div>
-                            </div>
+                            <div class="loading-spinner"><div class="spinner"></div></div>
                             <p>AI đang phân tích khuôn mặt của bạn...</p>
                             <div class="loading-steps">
-                                <div class="step active" id="step1">
-                                    <i class="fas fa-check-circle"></i> Nhận diện khuôn mặt
-                                </div>
-                                <div class="step" id="step2">
-                                    <i class="fas fa-circle"></i> Phân tích biểu cảm
-                                </div>
-                                <div class="step" id="step3">
-                                    <i class="fas fa-circle"></i> Đánh giá cảm xúc
-                                </div>
+                                <div class="step active" id="step1"><span class="step-dot"></span> Nhận diện khuôn mặt</div>
+                                <div class="step" id="step2"><span class="step-dot"></span> Phân tích biểu cảm</div>
+                                <div class="step" id="step3"><span class="step-dot"></span> Đánh giá cảm xúc</div>
                             </div>
                         </div>
 
-                        <!-- Result Display -->
                         <div class="analysis-result" id="analysisResult" style="display:none;">
                             <div class="emotion-display">
-                                <div class="emotion-icon" id="resultEmotionIcon">
-                                    <i class="fas fa-face-smile"></i>
-                                </div>
+                                <div class="emotion-dot-large" id="resultEmotionDot"></div>
                                 <h3 class="emotion-label" id="resultEmotionLabel">Vui vẻ</h3>
                                 <div class="confidence-bar">
                                     <div class="confidence-fill" id="confidenceFill"></div>
@@ -172,106 +105,72 @@
                             <div class="emotion-breakdown">
                                 <h4>Chi tiết phân tích</h4>
                                 <div class="breakdown-item">
-                                    <span class="breakdown-label"><i class="fas fa-face-laugh-beam"></i> Vui vẻ</span>
-                                    <div class="breakdown-bar">
-                                        <div class="breakdown-fill happy" id="happyBar"></div>
-                                    </div>
+                                    <span class="breakdown-dot happy"></span>
+                                    <span class="breakdown-label">Vui vẻ</span>
+                                    <div class="breakdown-bar"><div class="breakdown-fill happy" id="happyBar"></div></div>
                                     <span class="breakdown-value" id="happyValue">0%</span>
                                 </div>
                                 <div class="breakdown-item">
-                                    <span class="breakdown-label"><i class="fas fa-face-meh"></i> Bình thường</span>
-                                    <div class="breakdown-bar">
-                                        <div class="breakdown-fill neutral" id="neutralBar"></div>
-                                    </div>
+                                    <span class="breakdown-dot neutral"></span>
+                                    <span class="breakdown-label">Bình thường</span>
+                                    <div class="breakdown-bar"><div class="breakdown-fill neutral" id="neutralBar"></div></div>
                                     <span class="breakdown-value" id="neutralValue">0%</span>
                                 </div>
                                 <div class="breakdown-item">
-                                    <span class="breakdown-label"><i class="fas fa-face-frown"></i> Buồn</span>
-                                    <div class="breakdown-bar">
-                                        <div class="breakdown-fill sad" id="sadBar"></div>
-                                    </div>
+                                    <span class="breakdown-dot sad"></span>
+                                    <span class="breakdown-label">Buồn</span>
+                                    <div class="breakdown-bar"><div class="breakdown-fill sad" id="sadBar"></div></div>
                                     <span class="breakdown-value" id="sadValue">0%</span>
                                 </div>
                                 <div class="breakdown-item">
-                                    <span class="breakdown-label"><i class="fas fa-face-angry"></i> Stress</span>
-                                    <div class="breakdown-bar">
-                                        <div class="breakdown-fill stress" id="stressBar"></div>
-                                    </div>
-                                    <span class="breakdown-value" id="stressValue">0%</span>
+                                    <span class="breakdown-dot stressed"></span>
+                                    <span class="breakdown-label">Stress</span>
+                                    <div class="breakdown-bar"><div class="breakdown-fill stressed" id="stressedBar"></div></div>
+                                    <span class="breakdown-value" id="stressedValue">0%</span>
                                 </div>
                             </div>
 
                             <div class="result-actions">
-                                <button class="btn btn-primary" id="saveResultBtn">
-                                    <i class="fas fa-floppy-disk"></i> Lưu kết quả
-                                </button>
+                                <button class="btn btn-primary" id="saveResultBtn">Lưu kết quả</button>
                             </div>
                         </div>
                     </div>
                 </section>
 
-                <!-- Today's History -->
                 <section class="card today-history-card" id="todayHistoryCard" style="display:none;">
-                    <div class="card-header">
-                        <h2><i class="fas fa-clock-rotate-left"></i> Check-in hôm nay</h2>
-                    </div>
-                    <div class="card-body">
-                        <div class="today-checkins" id="todayCheckins"></div>
-                    </div>
+                    <div class="card-header"><h2>Check-in hôm nay</h2></div>
+                    <div class="card-body"><div class="today-checkins" id="todayCheckins"></div></div>
                 </section>
             </div>
 
-            <!-- Right Column: Diary Section -->
+            <!-- Right Column: Diary -->
             <div class="diary-column">
                 <section class="card write-diary-card">
-                    <div class="card-header">
-                        <h2><i class="fas fa-pen-fancy"></i> Viết nhật ký hôm nay</h2>
-                    </div>
+                    <div class="card-header"><h2>Viết nhật ký hôm nay</h2></div>
                     <div class="card-body">
                         <div class="diary-form">
-                            <!-- Mood Quick Select -->
                             <div class="mood-selector">
                                 <label>Bạn cảm thấy thế nào?</label>
                                 <div class="mood-options">
-                                    <button class="mood-option" data-mood="happy">
-                                        <i class="fas fa-face-laugh-beam"></i>
-                                        <span>Rất vui</span>
-                                    </button>
-                                    <button class="mood-option" data-mood="good">
-                                        <i class="fas fa-face-smile"></i>
-                                        <span>Vui</span>
-                                    </button>
-                                    <button class="mood-option" data-mood="neutral">
-                                        <i class="fas fa-face-meh"></i>
-                                        <span>Bình thường</span>
-                                    </button>
-                                    <button class="mood-option" data-mood="sad">
-                                        <i class="fas fa-face-frown"></i>
-                                        <span>Buồn</span>
-                                    </button>
-                                    <button class="mood-option" data-mood="stressed">
-                                        <i class="fas fa-face-tired"></i>
-                                        <span>Stress</span>
-                                    </button>
+                                    <button class="mood-option" data-mood="happy"><div class="mood-dot"></div><span>Rất vui</span></button>
+                                    <button class="mood-option" data-mood="good"><div class="mood-dot"></div><span>Vui</span></button>
+                                    <button class="mood-option" data-mood="neutral"><div class="mood-dot"></div><span>Bình thường</span></button>
+                                    <button class="mood-option" data-mood="sad"><div class="mood-dot"></div><span>Buồn</span></button>
+                                    <button class="mood-option" data-mood="stressed"><div class="mood-dot"></div><span>Stress</span></button>
                                 </div>
                             </div>
-
-                            <!-- Diary Text -->
                             <div class="diary-input-group">
                                 <label for="captureDiaryTitle">Tiêu đề</label>
                                 <input type="text" id="captureDiaryTitle" class="form-input" placeholder="Hôm nay là một ngày...">
                             </div>
-
                             <div class="diary-input-group">
                                 <label for="captureDiaryContent">Nội dung nhật ký</label>
                                 <textarea id="captureDiaryContent" class="form-textarea" rows="6" placeholder="Hãy viết về những gì đã xảy ra hôm nay, cảm xúc của bạn, những suy nghĩ..."></textarea>
                                 <div class="textarea-footer">
                                     <span class="char-count"><span id="captureCharCount">0</span> ký tự</span>
-                                    <span class="ai-hint"><i class="fas fa-robot"></i> AI sẽ phân tích cảm xúc</span>
+                                    <span>AI sẽ phân tích cảm xúc</span>
                                 </div>
                             </div>
-
-                            <!-- Tags -->
                             <div class="diary-input-group">
                                 <label>Tags (tùy chọn)</label>
                                 <div class="tag-selector">
@@ -281,26 +180,17 @@
                                     <button class="tag-option" data-tag="suc-khoe">Sức khỏe</button>
                                     <button class="tag-option" data-tag="hoc-tap">Học tập</button>
                                     <button class="tag-option" data-tag="tinh-cam">Tình cảm</button>
-                                    <button class="tag-option" data-tag="tai-chinh">Tài chính</button>
-                                    <button class="tag-option" data-tag="so-thich">Sở thích</button>
                                 </div>
                             </div>
-
-                            <!-- Submit -->
                             <div class="diary-actions">
-                                <button class="btn btn-primary btn-lg" id="captureSaveDiaryBtn">
-                                    <i class="fas fa-floppy-disk"></i> Lưu nhật ký & Phân tích AI
-                                </button>
+                                <button class="btn btn-primary btn-lg" id="captureSaveDiaryBtn">Lưu nhật ký và phân tích AI</button>
                             </div>
                         </div>
                     </div>
                 </section>
 
-                <!-- AI Analysis Result for Diary -->
                 <section class="card ai-result-card" id="captureDiaryResultCard" style="display:none;">
-                    <div class="card-header">
-                        <h2><i class="fas fa-robot"></i> Phân tích AI</h2>
-                    </div>
+                    <div class="card-header"><h2>Phân tích AI</h2></div>
                     <div class="card-body">
                         <div class="ai-analysis-loading" id="captureDiaryAnalysisLoading">
                             <div class="loading-spinner"><div class="spinner"></div></div>
@@ -309,23 +199,21 @@
                         <div class="ai-analysis-result" id="captureDiaryAnalysisResult" style="display:none;">
                             <div class="ai-emotion-result">
                                 <div class="emotion-badge" id="captureDiaryEmotionBadge">
-                                    <i class="fas fa-face-smile"></i>
+                                    <span class="emotion-badge-dot"></span>
                                     <span id="captureDiaryEmotionLabel">Vui vẻ</span>
                                 </div>
                                 <div class="stress-meter">
                                     <label>Mức độ stress</label>
-                                    <div class="meter-bar">
-                                        <div class="meter-fill" id="captureDiaryStressMeter"></div>
-                                    </div>
+                                    <div class="meter-bar"><div class="meter-fill" id="captureDiaryStressMeter"></div></div>
                                     <span class="meter-value" id="captureDiaryStressValue">Thấp</span>
                                 </div>
                             </div>
                             <div class="ai-feedback" id="captureAiFeedback">
-                                <h4><i class="fas fa-comment-dots"></i> Nhận xét từ AI</h4>
+                                <h4>Nhận xét từ AI</h4>
                                 <p id="captureAiFeedbackText"></p>
                             </div>
                             <div class="ai-suggestions" id="captureAiSuggestions">
-                                <h4><i class="fas fa-lightbulb"></i> Gợi ý</h4>
+                                <h4>Gợi ý</h4>
                                 <ul id="captureAiSuggestionsList"></ul>
                             </div>
                         </div>

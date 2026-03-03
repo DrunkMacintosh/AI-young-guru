@@ -154,7 +154,7 @@ const Diary = {
         if (diaries.length === 0) {
             container.innerHTML = `
                 <div class="no-data-placeholder">
-                    <i class="fas fa-book-open"></i>
+                    <div class="placeholder-dot"></div>
                     <p>Chưa có nhật ký nào. Hãy bắt đầu viết!</p>
                 </div>
             `;
@@ -163,7 +163,7 @@ const Diary = {
 
         container.innerHTML = diaries.map(d => `
             <div class="diary-entry-item">
-                <div class="entry-mood-icon">${App.getEmotionEmoji(d.emotion || d.mood)}</div>
+                <div class="entry-mood-dot ${d.emotion || d.mood}"></div>
                 <div class="entry-content">
                     <div class="entry-header">
                         <span class="entry-title">${d.title || 'Không có tiêu đề'}</span>

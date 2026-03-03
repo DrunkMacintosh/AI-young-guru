@@ -5,13 +5,13 @@
 
 const MoodChart = {
     colors: {
-        happy: '#00b894',
-        neutral: '#fdcb6e',
-        sad: '#0984e3',
-        stressed: '#e17055',
-        grid: '#2d2d5e',
-        text: '#9d9dbb',
-        bg: '#1e1e42',
+        happy: '#A8E6A1',
+        neutral: '#A3D5FF',
+        sad: '#FFC89A',
+        stressed: '#FF9E9E',
+        grid: '#E5E7EB',
+        text: '#6B7280',
+        bg: '#F7F9FC',
     },
 
     /**
@@ -69,7 +69,7 @@ const MoodChart = {
             // Y-axis labels
             const value = maxVal - (range / gridLines) * i;
             ctx.fillStyle = this.colors.text;
-            ctx.font = '11px Segoe UI, sans-serif';
+            ctx.font = '11px Inter, sans-serif';
             ctx.textAlign = 'right';
             ctx.fillText(Math.round(value), padding.left - 10, y + 4);
         }
@@ -80,7 +80,7 @@ const MoodChart = {
             if (i % labelStep === 0 || i === data.labels.length - 1) {
                 const x = padding.left + (chartWidth / (data.labels.length - 1 || 1)) * i;
                 ctx.fillStyle = this.colors.text;
-                ctx.font = '11px Segoe UI, sans-serif';
+                ctx.font = '11px Inter, sans-serif';
                 ctx.textAlign = 'center';
                 ctx.fillText(label, x, height - padding.bottom + 25);
             }
@@ -155,7 +155,7 @@ const MoodChart = {
                 ctx.fill();
 
                 ctx.fillStyle = this.colors.text;
-                ctx.font = '11px Segoe UI, sans-serif';
+                ctx.font = '11px Inter, sans-serif';
                 ctx.textAlign = 'left';
                 ctx.fillText(ds.label, legendX + 16, 18);
                 legendX += ctx.measureText(ds.label).width + 40;
@@ -197,7 +197,7 @@ const MoodChart = {
             ctx.fill();
 
             ctx.fillStyle = this.colors.text;
-            ctx.font = '13px Segoe UI, sans-serif';
+            ctx.font = '13px Inter, sans-serif';
             ctx.textAlign = 'center';
             ctx.fillText('Chưa có dữ liệu', centerX, centerY + 4);
             return;
@@ -226,12 +226,12 @@ const MoodChart = {
 
         // Center text
         ctx.fillStyle = '#e8e8ff';
-        ctx.font = 'bold 24px Segoe UI, sans-serif';
+        ctx.font = 'bold 24px Inter, sans-serif';
         ctx.textAlign = 'center';
         ctx.fillText(total, centerX, centerY - 2);
         ctx.fillStyle = this.colors.text;
-        ctx.font = '11px Segoe UI, sans-serif';
-        ctx.fillText('tong', centerX, centerY + 16);
+        ctx.font = '11px Inter, sans-serif';
+        ctx.fillText('tổng', centerX, centerY + 16);
     },
 
     /**
@@ -279,7 +279,7 @@ const MoodChart = {
             ctx.stroke();
 
             ctx.fillStyle = this.colors.text;
-            ctx.font = '11px Segoe UI, sans-serif';
+            ctx.font = '11px Inter, sans-serif';
             ctx.textAlign = 'right';
             ctx.fillText(Math.round(maxVal - (maxVal / 5) * i), padding.left - 10, y + 4);
         }
@@ -310,7 +310,7 @@ const MoodChart = {
 
             // Value on top
             ctx.fillStyle = this.colors.text;
-            ctx.font = '11px Segoe UI, sans-serif';
+            ctx.font = '11px Inter, sans-serif';
             ctx.textAlign = 'center';
             ctx.fillText(value, x + barWidth / 2, y - 8);
 

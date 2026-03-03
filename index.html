@@ -3,220 +3,196 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MoodLens - Stress Check & Emotion AI</title>
+    <title>MoodLens — Hiểu cảm xúc của bạn mỗi ngày</title>
     <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
 <body>
-    <!-- Sidebar Navigation -->
-    <nav class="sidebar" id="sidebar">
-        <div class="sidebar-header">
-            <div class="logo">
-                <i class="fas fa-brain"></i>
-                <span>MoodLens</span>
+    <!-- Navigation -->
+    <nav class="landing-nav" id="landingNav">
+        <div class="nav-container">
+            <span class="landing-logo">MoodLens</span>
+            <div class="landing-nav-links">
+                <a href="#features">Tính năng</a>
+                <a href="#how-it-works">Cách hoạt động</a>
+                <a href="#demo">Xem thử</a>
             </div>
-            <button class="sidebar-toggle" id="sidebarToggle">
-                <i class="fas fa-bars"></i>
-            </button>
-        </div>
-        <ul class="nav-menu">
-            <li class="nav-item active">
-                <a href="index.html" class="nav-link">
-                    <i class="fas fa-home"></i>
-                    <span>Dashboard</span>
-                </a>
-            </li>
-            <li class="nav-item">
-                <a href="pages/capture.html" class="nav-link">
-                    <i class="fas fa-camera"></i>
-                    <span>Chụp ảnh hôm nay</span>
-                </a>
-            </li>
-            <li class="nav-item">
-                <a href="pages/diary.html" class="nav-link">
-                    <i class="fas fa-book"></i>
-                    <span>Nhật ký</span>
-                </a>
-            </li>
-            <li class="nav-item">
-                <a href="pages/history.html" class="nav-link">
-                    <i class="fas fa-chart-line"></i>
-                    <span>Lịch sử cảm xúc</span>
-                </a>
-            </li>
-            <li class="nav-item">
-                <a href="pages/summary.html" class="nav-link">
-                    <i class="fas fa-calendar-week"></i>
-                    <span>Tổng kết tuần</span>
-                </a>
-            </li>
-        </ul>
-        <div class="sidebar-footer">
-            <div class="user-info">
-                <div class="avatar" id="userAvatar">
-                    <i class="fas fa-user"></i>
-                </div>
-                <span class="username" id="userName">Người dùng</span>
-            </div>
+            <a href="pages/dashboard.html">
+                <button class="nav-cta-btn">Bắt đầu ngay</button>
+            </a>
         </div>
     </nav>
 
-    <!-- Main Content -->
-    <main class="main-content">
-        <!-- Top Bar -->
-        <header class="topbar">
-            <button class="mobile-menu-btn" id="mobileMenuBtn">
-                <i class="fas fa-bars"></i>
-            </button>
-            <div class="topbar-title">
-                <h1>Dashboard</h1>
-                <p class="date-display" id="currentDate"></p>
-            </div>
-            <div class="topbar-actions">
-                <div class="streak-badge" id="streakBadge">
-                    <i class="fas fa-fire"></i>
-                    <span id="streakCount">0</span> ngày liên tục
-                </div>
-            </div>
-        </header>
-
-        <!-- Dashboard Content -->
-        <div class="dashboard-content">
-            <!-- Today's Mood Card -->
-            <section class="card today-mood-card">
-                <div class="card-header">
-                    <h2><i class="fas fa-face-smile"></i> Tâm trạng hôm nay</h2>
-                </div>
-                <div class="card-body" id="todayMoodContent">
-                    <div class="no-data-placeholder">
-                        <div class="placeholder-icon">
-                            <i class="fas fa-camera-retro"></i>
-                        </div>
-                        <p>Bạn chưa check-in hôm nay</p>
-                        <a href="pages/capture.html" class="btn btn-primary">
-                            <i class="fas fa-camera"></i> Chụp ảnh ngay
-                        </a>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Quick Stats -->
-            <section class="card stats-card">
-                <div class="card-header">
-                    <h2><i class="fas fa-chart-pie"></i> Thống kê nhanh</h2>
-                </div>
-                <div class="card-body">
-                    <div class="stats-grid">
-                        <div class="stat-item">
-                            <div class="stat-icon happy">
-                                <i class="fas fa-face-laugh-beam"></i>
-                            </div>
-                            <div class="stat-info">
-                                <span class="stat-value" id="happyCount">0</span>
-                                <span class="stat-label">Vui vẻ</span>
-                            </div>
-                        </div>
-                        <div class="stat-item">
-                            <div class="stat-icon neutral">
-                                <i class="fas fa-face-meh"></i>
-                            </div>
-                            <div class="stat-info">
-                                <span class="stat-value" id="neutralCount">0</span>
-                                <span class="stat-label">Bình thường</span>
-                            </div>
-                        </div>
-                        <div class="stat-item">
-                            <div class="stat-icon sad">
-                                <i class="fas fa-face-frown"></i>
-                            </div>
-                            <div class="stat-info">
-                                <span class="stat-value" id="sadCount">0</span>
-                                <span class="stat-label">Buồn</span>
-                            </div>
-                        </div>
-                        <div class="stat-item">
-                            <div class="stat-icon stress">
-                                <i class="fas fa-head-side-virus"></i>
-                            </div>
-                            <div class="stat-info">
-                                <span class="stat-value" id="stressLevel">--</span>
-                                <span class="stat-label">Mức stress</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Mini Chart -->
-            <section class="card chart-card">
-                <div class="card-header">
-                    <h2><i class="fas fa-chart-line"></i> Biểu đồ 7 ngày gần nhất</h2>
-                    <a href="pages/history.html" class="btn btn-sm btn-outline">Xem chi tiết</a>
-                </div>
-                <div class="card-body">
-                    <canvas id="miniChart" width="600" height="250"></canvas>
-                    <div class="no-data-placeholder" id="miniChartPlaceholder" style="display:none;">
-                        <i class="fas fa-chart-area"></i>
-                        <p>Chưa có dữ liệu biểu đồ</p>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Recent Diary Entries -->
-            <section class="card diary-card">
-                <div class="card-header">
-                    <h2><i class="fas fa-book-open"></i> Nhật ký gần đây</h2>
-                    <a href="pages/diary.html" class="btn btn-sm btn-outline">Viết nhật ký</a>
-                </div>
-                <div class="card-body">
-                    <div class="diary-list" id="recentDiaries">
-                        <div class="no-data-placeholder">
-                            <i class="fas fa-pen-fancy"></i>
-                            <p>Chưa có nhật ký nào</p>
-                            <a href="pages/diary.html" class="btn btn-primary">
-                                <i class="fas fa-plus"></i> Viết nhật ký đầu tiên
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Quick Actions -->
-            <section class="card actions-card">
-                <div class="card-header">
-                    <h2><i class="fas fa-bolt"></i> Hành động nhanh</h2>
-                </div>
-                <div class="card-body">
-                    <div class="quick-actions">
-                        <a href="pages/capture.html" class="action-btn capture-action">
-                            <i class="fas fa-camera"></i>
-                            <span>Chụp ảnh</span>
-                            <small>Phân tích khuôn mặt</small>
-                        </a>
-                        <a href="pages/diary.html" class="action-btn diary-action">
-                            <i class="fas fa-pen-to-square"></i>
-                            <span>Viết nhật ký</span>
-                            <small>Ghi lại cảm xúc</small>
-                        </a>
-                        <a href="pages/history.html" class="action-btn history-action">
-                            <i class="fas fa-timeline"></i>
-                            <span>Xem lịch sử</span>
-                            <small>Biểu đồ cảm xúc</small>
-                        </a>
-                        <a href="pages/summary.html" class="action-btn summary-action">
-                            <i class="fas fa-wand-magic-sparkles"></i>
-                            <span>Tổng kết tuần</span>
-                            <small>AI phân tích</small>
-                        </a>
-                    </div>
-                </div>
-            </section>
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="hero-shapes">
+            <div class="hero-shape"></div>
+            <div class="hero-shape"></div>
+            <div class="hero-shape"></div>
+            <div class="hero-shape"></div>
         </div>
-    </main>
+        <div class="hero-content">
+            <h1>Hiểu cảm xúc của bạn mỗi ngày.</h1>
+            <p class="hero-subtitle">
+                Ứng dụng AI giúp bạn theo dõi trạng thái cảm xúc và mức độ stress
+                một cách đơn giản và riêng tư.
+            </p>
+            <div class="hero-actions">
+                <a href="pages/dashboard.html">
+                    <button class="btn-hero-primary">Bắt đầu kiểm tra hôm nay</button>
+                </a>
+                <a href="#how-it-works">
+                    <button class="btn-hero-secondary">Tìm hiểu cách hoạt động</button>
+                </a>
+            </div>
+        </div>
+    </section>
 
-    <script src="js/db.js"></script>
-    <script src="js/chart.js"></script>
-    <script src="js/app.js"></script>
-    <script src="js/dashboard.js"></script>
+    <!-- Features Section -->
+    <section class="landing-section" id="features">
+        <h2 class="section-title">Bạn có đang stress mà không nhận ra?</h2>
+        <p class="section-subtitle">
+            MoodLens giúp bạn nhận biết và theo dõi trạng thái cảm xúc hàng ngày
+            thông qua AI, mang lại cái nhìn rõ ràng hơn về sức khỏe tinh thần.
+        </p>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-dot dot-capture"></div>
+                <h3>Nhận diện cảm xúc qua ảnh</h3>
+                <p>
+                    Chụp một bức ảnh mỗi ngày, AI sẽ phân tích biểu cảm khuôn mặt
+                    và xác định trạng thái cảm xúc hiện tại của bạn.
+                </p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-dot dot-diary"></div>
+                <h3>Phân tích nhật ký thông minh</h3>
+                <p>
+                    Viết vài dòng về ngày hôm nay, AI sẽ đọc hiểu và đánh giá
+                    mức độ cảm xúc cũng như mức stress từ nội dung bạn viết.
+                </p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-dot dot-report"></div>
+                <h3>Báo cáo stress hàng tuần bằng AI</h3>
+                <p>
+                    Cuối mỗi tuần, hệ thống tổng hợp dữ liệu và đưa ra nhận xét,
+                    xu hướng cảm xúc, cùng gợi ý cải thiện phù hợp.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="landing-section" id="how-it-works">
+        <h2 class="section-title">Cách hoạt động</h2>
+        <p class="section-subtitle">
+            Chỉ cần ba bước đơn giản mỗi ngày để hiểu rõ hơn về bản thân.
+        </p>
+        <div class="steps-container">
+            <div class="step-item">
+                <div class="step-number">1</div>
+                <h3>Chụp ảnh mỗi ngày</h3>
+                <p>Một bức ảnh selfie nhanh để AI phân tích biểu cảm và nhận diện cảm xúc của bạn.</p>
+            </div>
+            <div class="step-item">
+                <div class="step-number">2</div>
+                <h3>Viết vài dòng nhật ký</h3>
+                <p>Chia sẻ suy nghĩ và cảm xúc trong ngày. AI sẽ phân tích nội dung và đánh giá mức độ stress.</p>
+            </div>
+            <div class="step-item">
+                <div class="step-number">3</div>
+                <h3>Nhận báo cáo tổng hợp</h3>
+                <p>Cuối tuần, nhận báo cáo chi tiết với xu hướng cảm xúc, mức stress và gợi ý cải thiện từ AI.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Demo Dashboard -->
+    <section class="demo-section" id="demo">
+        <div class="demo-container">
+            <h2 class="section-title">Trải nghiệm Dashboard</h2>
+            <p class="section-subtitle">
+                Giao diện trực quan, dễ sử dụng — giúp bạn nắm bắt trạng thái sức khỏe tinh thần mỗi ngày.
+            </p>
+            <div class="demo-dashboard">
+                <div class="demo-topbar">
+                    <span class="demo-topbar-title">MoodLens — Tổng quan</span>
+                    <span class="demo-topbar-date">Thứ 3, 03/03/2026</span>
+                </div>
+                <div class="demo-body">
+                    <div class="demo-card">
+                        <div class="demo-card-title">Cảm xúc hôm nay</div>
+                        <div class="demo-emotion">
+                            <div class="demo-emotion-dot"></div>
+                            <div class="demo-emotion-label">Vui vẻ</div>
+                            <div class="demo-emotion-sub">Độ tin cậy: 87%</div>
+                        </div>
+                    </div>
+                    <div class="demo-card">
+                        <div class="demo-card-title">Biểu đồ 7 ngày qua</div>
+                        <div class="demo-chart-area">
+                            <div class="demo-chart-bar" style="height: 60%; background: var(--happy);"></div>
+                            <div class="demo-chart-bar" style="height: 75%; background: var(--happy);"></div>
+                            <div class="demo-chart-bar" style="height: 45%; background: var(--neutral);"></div>
+                            <div class="demo-chart-bar" style="height: 35%; background: var(--sad);"></div>
+                            <div class="demo-chart-bar" style="height: 55%; background: var(--neutral);"></div>
+                            <div class="demo-chart-bar" style="height: 80%; background: var(--happy);"></div>
+                            <div class="demo-chart-bar" style="height: 90%; background: var(--happy);"></div>
+                        </div>
+                    </div>
+                    <div class="demo-card">
+                        <div class="demo-card-title">Nhật ký hôm nay</div>
+                        <div class="demo-diary-preview">
+                            "Hôm nay là một ngày khá tốt. Hoàn thành xong dự án đúng hạn, cảm thấy nhẹ nhõm..."
+                        </div>
+                    </div>
+                    <div class="demo-card">
+                        <div class="demo-card-title">Báo cáo tuần</div>
+                        <div class="demo-report-score">72/100</div>
+                        <div class="demo-report-label">Sức khỏe tinh thần</div>
+                        <div class="demo-report-items">
+                            <div class="demo-report-item">
+                                <span>Xu hướng</span>
+                                <span style="color: var(--happy); font-weight: 600;">Tích cực</span>
+                            </div>
+                            <div class="demo-report-item">
+                                <span>Stress TB</span>
+                                <span>32/100</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="cta-section">
+        <div class="hero-shapes">
+            <div class="hero-shape"></div>
+            <div class="hero-shape"></div>
+        </div>
+        <h2>Khám phá trạng thái cảm xúc của bạn ngay hôm nay.</h2>
+        <p>Bắt đầu hành trình chăm sóc sức khỏe tinh thần cùng MoodLens.</p>
+        <a href="pages/dashboard.html">
+            <button class="btn-hero-primary" style="position: relative; z-index: 2;">Bắt đầu miễn phí</button>
+        </a>
+    </section>
+
+    <!-- Footer -->
+    <footer class="landing-footer">
+        <p>MoodLens — Đồng hành cùng bạn trên hành trình chăm sóc sức khỏe tinh thần.</p>
+    </footer>
+
+    <script>
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('landingNav');
+            if (window.scrollY > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+    </script>
 </body>
 </html>

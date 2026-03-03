@@ -5,66 +5,28 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Lịch sử cảm xúc - MoodLens</title>
     <link rel="stylesheet" href="../css/style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
-<body>
-    <!-- Sidebar Navigation -->
+<body class="app-body">
     <nav class="sidebar" id="sidebar">
         <div class="sidebar-header">
-            <div class="logo">
-                <i class="fas fa-brain"></i>
-                <span>MoodLens</span>
-            </div>
-            <button class="sidebar-toggle" id="sidebarToggle">
-                <i class="fas fa-bars"></i>
-            </button>
+            <span class="logo">MoodLens</span>
+            <button class="sidebar-toggle" id="sidebarToggle">Đóng</button>
         </div>
         <ul class="nav-menu">
-            <li class="nav-item">
-                <a href="../index.html" class="nav-link">
-                    <i class="fas fa-home"></i>
-                    <span>Dashboard</span>
-                </a>
-            </li>
-            <li class="nav-item">
-                <a href="capture.html" class="nav-link">
-                    <i class="fas fa-camera"></i>
-                    <span>Chụp ảnh hôm nay</span>
-                </a>
-            </li>
-            <li class="nav-item">
-                <a href="diary.html" class="nav-link">
-                    <i class="fas fa-book"></i>
-                    <span>Nhật ký</span>
-                </a>
-            </li>
-            <li class="nav-item active">
-                <a href="history.html" class="nav-link">
-                    <i class="fas fa-chart-line"></i>
-                    <span>Lịch sử cảm xúc</span>
-                </a>
-            </li>
-            <li class="nav-item">
-                <a href="summary.html" class="nav-link">
-                    <i class="fas fa-calendar-week"></i>
-                    <span>Tổng kết tuần</span>
-                </a>
-            </li>
+            <li class="nav-item"><a href="dashboard.html" class="nav-link">Tổng quan</a></li>
+            <li class="nav-item"><a href="capture.html" class="nav-link">Kiểm tra hôm nay</a></li>
+            <li class="nav-item"><a href="diary.html" class="nav-link">Nhật ký</a></li>
+            <li class="nav-item active"><a href="history.html" class="nav-link">Lịch sử</a></li>
+            <li class="nav-item"><a href="summary.html" class="nav-link">Báo cáo tuần</a></li>
         </ul>
         <div class="sidebar-footer">
-            <div class="user-info">
-                <div class="avatar"><i class="fas fa-user"></i></div>
-                <span class="username">Người dùng</span>
-            </div>
+            <button class="theme-toggle" id="themeToggle"><span>Chế độ tối</span><div class="toggle-switch"></div></button>
         </div>
     </nav>
 
-    <!-- Main Content -->
     <main class="main-content">
         <header class="topbar">
-            <button class="mobile-menu-btn" id="mobileMenuBtn">
-                <i class="fas fa-bars"></i>
-            </button>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">Menu</button>
             <div class="topbar-title">
                 <h1>Lịch sử cảm xúc</h1>
                 <p class="date-display" id="currentDate"></p>
@@ -72,8 +34,7 @@
         </header>
 
         <div class="page-content history-page">
-            <!-- Controls -->
-            <section class="card controls-card">
+            <section class="card">
                 <div class="card-body">
                     <div class="history-controls">
                         <div class="control-group">
@@ -88,110 +49,81 @@
                         <div class="control-group">
                             <label>Loại dữ liệu</label>
                             <div class="data-type-buttons">
-                                <button class="btn btn-sm btn-outline active" data-type="photo">
-                                    <i class="fas fa-camera"></i> Ảnh
-                                </button>
-                                <button class="btn btn-sm btn-outline" data-type="diary">
-                                    <i class="fas fa-book"></i> Nhật ký
-                                </button>
-                                <button class="btn btn-sm btn-outline" data-type="all">
-                                    <i class="fas fa-layer-group"></i> Tất cả
-                                </button>
+                                <button class="btn btn-sm btn-outline active" data-type="photo">Ảnh</button>
+                                <button class="btn btn-sm btn-outline" data-type="diary">Nhật ký</button>
+                                <button class="btn btn-sm btn-outline" data-type="all">Tất cả</button>
                             </div>
                         </div>
                     </div>
                 </div>
             </section>
 
-            <!-- Emotion Line Chart -->
-            <section class="card chart-card-full">
-                <div class="card-header">
-                    <h2><i class="fas fa-chart-line"></i> Biểu đồ cảm xúc theo thời gian</h2>
-                </div>
+            <section class="card">
+                <div class="card-header"><h2>Biểu đồ cảm xúc theo thời gian</h2></div>
                 <div class="card-body">
                     <div class="chart-container">
-                        <canvas id="emotionLineChart" width="900" height="400"></canvas>
+                        <canvas id="emotionLineChart" width="800" height="350"></canvas>
                     </div>
                     <div class="chart-legend">
-                        <div class="legend-item">
-                            <span class="legend-color happy"></span> Vui vẻ
-                        </div>
-                        <div class="legend-item">
-                            <span class="legend-color neutral"></span> Bình thường
-                        </div>
-                        <div class="legend-item">
-                            <span class="legend-color sad"></span> Buồn
-                        </div>
-                        <div class="legend-item">
-                            <span class="legend-color stress"></span> Stress
-                        </div>
+                        <div class="legend-item"><span class="legend-dot happy"></span> Vui vẻ</div>
+                        <div class="legend-item"><span class="legend-dot neutral"></span> Bình thường</div>
+                        <div class="legend-item"><span class="legend-dot sad"></span> Buồn</div>
+                        <div class="legend-item"><span class="legend-dot stress"></span> Stress</div>
                     </div>
                     <div class="no-data-placeholder" id="chartPlaceholder" style="display:none;">
-                        <i class="fas fa-chart-area"></i>
+                        <div class="placeholder-dot"></div>
                         <p>Chưa có dữ liệu để hiển thị biểu đồ</p>
-                        <a href="capture.html" class="btn btn-primary">
-                            <i class="fas fa-camera"></i> Bắt đầu check-in
-                        </a>
+                        <a href="capture.html" class="btn btn-primary btn-sm">Bắt đầu check-in</a>
                     </div>
                 </div>
             </section>
 
-            <!-- Stress Level Chart -->
-            <section class="card chart-card-full">
-                <div class="card-header">
-                    <h2><i class="fas fa-head-side-virus"></i> Mức độ stress</h2>
-                </div>
+            <section class="card">
+                <div class="card-header"><h2>Mức độ stress</h2></div>
                 <div class="card-body">
                     <div class="chart-container">
-                        <canvas id="stressChart" width="900" height="300"></canvas>
+                        <canvas id="stressChart" width="800" height="250"></canvas>
                     </div>
                 </div>
             </section>
 
-            <!-- Emotion Distribution -->
-            <section class="card distribution-card">
-                <div class="card-header">
-                    <h2><i class="fas fa-chart-pie"></i> Phân bố cảm xúc</h2>
-                </div>
+            <section class="card">
+                <div class="card-header"><h2>Phân bố cảm xúc</h2></div>
                 <div class="card-body">
                     <div class="distribution-grid">
-                        <div class="distribution-chart-container">
+                        <div class="chart-container">
                             <canvas id="distributionChart" width="300" height="300"></canvas>
                         </div>
-                        <div class="distribution-stats" id="distributionStats">
+                        <div class="distribution-stats">
                             <div class="dist-stat-item">
                                 <div class="dist-bar-container">
-                                    <span class="dist-label"><i class="fas fa-face-laugh-beam"></i> Vui vẻ</span>
-                                    <div class="dist-bar">
-                                        <div class="dist-fill happy" id="distHappy" style="width: 0%"></div>
-                                    </div>
+                                    <span class="dist-dot happy"></span>
+                                    <span class="dist-label">Vui vẻ</span>
+                                    <div class="dist-bar"><div class="dist-fill happy" id="distHappy"></div></div>
                                     <span class="dist-value" id="distHappyValue">0%</span>
                                 </div>
                             </div>
                             <div class="dist-stat-item">
                                 <div class="dist-bar-container">
-                                    <span class="dist-label"><i class="fas fa-face-meh"></i> Bình thường</span>
-                                    <div class="dist-bar">
-                                        <div class="dist-fill neutral" id="distNeutral" style="width: 0%"></div>
-                                    </div>
+                                    <span class="dist-dot neutral"></span>
+                                    <span class="dist-label">Bình thường</span>
+                                    <div class="dist-bar"><div class="dist-fill neutral" id="distNeutral"></div></div>
                                     <span class="dist-value" id="distNeutralValue">0%</span>
                                 </div>
                             </div>
                             <div class="dist-stat-item">
                                 <div class="dist-bar-container">
-                                    <span class="dist-label"><i class="fas fa-face-frown"></i> Buồn</span>
-                                    <div class="dist-bar">
-                                        <div class="dist-fill sad" id="distSad" style="width: 0%"></div>
-                                    </div>
+                                    <span class="dist-dot sad"></span>
+                                    <span class="dist-label">Buồn</span>
+                                    <div class="dist-bar"><div class="dist-fill sad" id="distSad"></div></div>
                                     <span class="dist-value" id="distSadValue">0%</span>
                                 </div>
                             </div>
                             <div class="dist-stat-item">
                                 <div class="dist-bar-container">
-                                    <span class="dist-label"><i class="fas fa-face-tired"></i> Stress</span>
-                                    <div class="dist-bar">
-                                        <div class="dist-fill stress" id="distStress" style="width: 0%"></div>
-                                    </div>
+                                    <span class="dist-dot stress"></span>
+                                    <span class="dist-label">Stress</span>
+                                    <div class="dist-bar"><div class="dist-fill stress" id="distStress"></div></div>
                                     <span class="dist-value" id="distStressValue">0%</span>
                                 </div>
                             </div>
@@ -200,15 +132,12 @@
                 </div>
             </section>
 
-            <!-- Timeline -->
-            <section class="card timeline-card">
-                <div class="card-header">
-                    <h2><i class="fas fa-timeline"></i> Dòng thời gian</h2>
-                </div>
+            <section class="card">
+                <div class="card-header"><h2>Dòng thời gian</h2></div>
                 <div class="card-body">
                     <div class="timeline" id="emotionTimeline">
                         <div class="no-data-placeholder">
-                            <i class="fas fa-stream"></i>
+                            <div class="placeholder-dot"></div>
                             <p>Chưa có dữ liệu timeline</p>
                         </div>
                     </div>

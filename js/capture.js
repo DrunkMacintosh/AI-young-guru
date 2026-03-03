@@ -234,12 +234,12 @@ const Capture = {
     },
 
     displayResult(data) {
-        const iconEl = document.getElementById('resultEmotionIcon');
+        const dotEl = document.getElementById('resultEmotionDot');
         const labelEl = document.getElementById('resultEmotionLabel');
         const confidenceFill = document.getElementById('confidenceFill');
         const confidenceText = document.getElementById('confidenceText');
 
-        if (iconEl) iconEl.innerHTML = App.getEmotionEmoji(data.emotion);
+        if (dotEl) dotEl.className = `emotion-dot-large ${data.emotion}`;
         if (labelEl) labelEl.textContent = App.getEmotionLabel(data.emotion);
         if (confidenceFill) confidenceFill.style.width = data.confidence + '%';
         if (confidenceText) confidenceText.textContent = data.confidence + '%';
@@ -377,7 +377,7 @@ const Capture = {
                 <div class="checkin-info">
                     <div class="checkin-time">${App.formatTime(p.timestamp)}</div>
                     <div class="checkin-emotion">
-                        ${App.getEmotionEmoji(p.emotion)} ${App.getEmotionLabel(p.emotion)}
+                        <span class="checkin-dot ${p.emotion}"></span> ${App.getEmotionLabel(p.emotion)}
                     </div>
                 </div>
             </div>

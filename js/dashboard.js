@@ -21,7 +21,7 @@ const Dashboard = {
         const latest = todayPhotos[todayPhotos.length - 1];
         container.innerHTML = `
             <div class="emotion-display" style="padding: 20px 0;">
-                <div class="emotion-icon">${App.getEmotionEmoji(latest.emotion)}</div>
+                <div class="emotion-dot-display ${latest.emotion}"></div>
                 <h3 class="emotion-label">${App.getEmotionLabel(latest.emotion)}</h3>
                 <p style="color: var(--text-muted); font-size: 0.85rem;">
                     Check-in lúc ${App.formatTime(latest.timestamp)}
@@ -104,7 +104,7 @@ const Dashboard = {
 
         container.innerHTML = diaries.map(d => `
             <div class="diary-entry-item">
-                <div class="entry-mood-icon">${App.getEmotionEmoji(d.emotion || d.mood)}</div>
+                <div class="entry-mood-dot ${d.emotion || d.mood}"></div>
                 <div class="entry-content">
                     <div class="entry-header">
                         <span class="entry-title">${d.title || 'Không có tiêu đề'}</span>
